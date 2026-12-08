@@ -20,90 +20,47 @@
 :where(code, pre, kbd, samp) {
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
-</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JLPT N3 Checklist · 輕量手機版</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Noto Sans JP",sans-serif;background:#fffefb;color:#18181b}
-.wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
-header{position:sticky;top:0;background:rgba(255,254,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid #ede8df;padding:12px 0}
-h1{font-family:Georgia,serif;font-size:34px;margin:4px 0;line-height:1}.sub{color:#8a8a93;font-size:13px}
-.progress{height:10px;background:#f1ece3;border-radius:999px;overflow:hidden;margin:14px 0 6px}.bar{height:100%;background:#18181b;width:0%;transition:.3s}
-.ptext{font-size:13px;color:#6b6e76}
-input[type=text]{width:100%;padding:12px 14px;border:1px solid #e4dfd6;border-radius:999px;font-size:15px;outline:none;background:#fff;margin:12px 0}
-.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0}.tab{border:1px solid #e4dfd6;background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;white-space:nowrap;cursor:pointer}.tab.on{background:#18181b;color:#fff;border-color:#18181b}
-.card{border:1px solid #ede8df;border-radius:18px;background:#fff;padding:14px;margin:10px 0}h2{font-size:18px;margin:0 0 2px}.hint{font-size:12px;color:#a1a1aa}
-label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed #eee;line-height:1.6;font-size:15px}label:first-of-type{border-top:0}
-input[type=checkbox]{width:20px;height:20px;accent-color:#18181b;margin-top:2px;flex-shrink:0}
-.jp{font-weight:700}.ex{color:#6b6e76;font-size:13px;display:block}.tag{font-size:11px;background:#eef5fc;color:#5a8ab5;border-radius:999px;padding:2px 8px;margin-left:6px}
-.btns{display:flex;gap:8px;margin:12px 0}button{flex:1;padding:11px;border-radius:999px;border:1px solid #e4dfd6;background:#fff;font-size:14px}
-.note{background:#fffbf0;border:1px dashed #e4dfd6;border-radius:16px;padding:14px;font-size:13px;color:#6b6e76;line-height:1.7}
-</style></head><body><header><div class="wrap" style="padding:0 16px"><a href="./index.html" style="color:#6b6e76;text-decoration:none;font-size:13px">← 回 index</a><h1>JLPT N3 Checklist</h1><div class="sub">N3 溫書清單 · 逐個 tick · 輕量手機版</div>
-<div class="progress"><div class="bar" id="bar"></div></div><div class="ptext" id="ptext">0 / 0 已完成</div>
-<input id="q" placeholder="搜尋 — 例如：〜ざるを得ない、受身、使役…" oninput="render()">
-<div class="tabs" id="tabs"></div></div></header>
-<main class="wrap"><div id="list"></div>
-<div class="btns"><button onclick="resetAll()">重設全部</button><button onclick="checkAll()">全部完成</button></div>
-<div class="note"><b>用法：</b>㩒 checkbox 即 save 落呢部機（localStorage），下次開返都仲喺度。分 6 大類：文法・動詞活用・敬語・接續・副詞・讀解/聽解策略。<br><b>記法：</b>每個項目都有中文意思 + 例句，唔使死背。</div></main>
-<script>
-const DATA=[
-{cat:"文法 · 條件 / 逆接",items:[
-["〜ば〜ほど","越…越…","日本語を勉強すればするほど、難しくなる。"],
-["〜たら〜たで","就算…也…","行ったら行ったで、忙しい。"],
-["〜とたんに","一…就…","家を出たとたんに、雨が降り出した。"],
-["〜ざるを得ない","不得不…","謝らざるを得ない。"],
-["〜ないことには","如果不…就…","やってみないことには、分からない。"],
-["〜を問わず","不論…","年齢を問わず、参加できます。"]]},
-{cat:"文法 · 原因 / 理由 / 目的",items:[
-["〜せいで / 〜おかげで","因為…(壞) / 多虧…(好)","雨のせいで遅れた。/ 先生のおかげで合格した。"],
-["〜につき","由於…(正式)","台風につき、本日は休業します。"],
-["〜ように / 〜ために","為了…","合格するように、頑張る。"],
-["〜あまり","因為太…而…","嬉しさのあまり、泣いてしまった。"]]},
-{cat:"文法 · 推量 / 傳聞 / 樣態",items:[
-["〜らしい","聽說 / 好像…","彼は来ないらしい。"],
-["〜そうだ","聽說… / 看起來…","雨が降るそうだ。/ 美味しそうだ。"],
-["〜ようだ / 〜みたいだ","好像…","彼は疲れているようだ。"],
-["〜かもしれない","可能…","明日は雨かもしれない。"],
-["〜に違いない","一定…","彼は来るに違いない。"]]},
-{cat:"動詞活用 · 受身 / 使役 / 使役受身",items:[
-["受身形","被…","先生に褒められた。"],
-["使役形","令…做","母は私に部屋を掃除させた。"],
-["使役受身形","被迫…","上司に残業させられた。"],
-["〜てしまう → 〜ちゃう","不小心 / 做完","食べてしまった → 食べちゃった"],
-["〜ている → 〜てる","正在…","見ている → 見てる"],
-["〜なければならない → 〜なきゃ","必須…","行かなければならない → 行かなきゃ"]]},
-{cat:"敬語 / 接續 / 副詞",items:[
-["謙譲語：お/ご〜する","我做…(謙)","ご案内します。"],
-["尊敬語：お/ご〜になる","對方做…(尊)","先生がお帰りになりました。"],
-["〜ながら","一邊…一邊…","音楽を聞きながら、勉強する。"],
-["〜つつある","正在逐漸…","景気が回復しつつある。"],
-["やっぱり / さすが / わざわざ","果然 / 不愧 / 特意","やっぱり彼は来なかった。"]]},
-{cat:"讀解 / 聽解策略",items:[
-["先看題目再讀文","讀解：先圈關鍵字","問題：筆者の意見は？→ 找 〜と思う / 〜べきだ"],
-["轉折詞 = 答案位","しかし / でも / ところが","轉折後面通常係重點"],
-["聽解：先看選項","聽前預測場景","選項有數字/時間 → 專心聽數字"],
-["否定 / 婉拒要聽尾","〜ない / 〜かも / 〜ちょっと…","日本人拒絕好委婉，聽到尾先判斷"],
-["每日 1 篇 + 1 聽力","唔使多，要穩","15分鐘讀解 + 10分鐘聽力，連續 14 日"]]},
-];
-let cat="全部";
-const tabs=document.getElementById('tabs');
-function buildTabs(){let cats=["全部",...DATA.map(d=>d.cat)];tabs.innerHTML=cats.map(c=>`<button class="tab ${c===cat?'on':''}" onclick="setCat('${c.replace(/'/g,"")}')">${c}</button>`).join('')}
-function setCat(c){cat=c;buildTabs();render()}
-function key(i,j){return 'n3_'+i+'_'+j}
-function render(){
- let q=document.getElementById('q').value.toLowerCase();
- let total=0,done=0,html='';
- DATA.forEach((g,gi)=>{if(cat!=='全部'&&cat!==g.cat)return;
-  let items=g.items.filter((it,ji)=> (it.join(' ').toLowerCase().includes(q)));
-  if(!items.length)return;
-  html+=`<div class="card"><h2>${g.cat}</h2><div class="hint">${items.length} 項</div>`;
-  g.items.forEach((it,ji)=>{if(!it.join(' ').toLowerCase().includes(q))return;total++;let checked=localStorage.getItem(key(gi,ji))==='1';if(checked)done++;
-   html+=`<label><input type="checkbox" ${checked?'checked':''} onchange="toggle(${gi},${ji},this.checked)"><span><span class="jp">${it[0]}</span><span class="tag">${it[1]}</span><span class="ex">${it[2]}</span></span></label>`});
-  html+='</div>'});
- document.getElementById('list').innerHTML=html||'<div class="card">搵唔到，試下其他關鍵字</div>';
- let pct=total?Math.round(done/total*100):0;document.getElementById('bar').style.width=pct+'%';document.getElementById('ptext').textContent=`${done} / ${total} 已完成 · ${pct}%`;
-}
-function toggle(i,j,v){localStorage.setItem(key(i,j),v?'1':'0');render()}
-function resetAll(){if(!confirm('清晒所有 tick？'))return;Object.keys(localStorage).filter(k=>k.startsWith('n3_')).forEach(k=>localStorage.removeItem(k));render()}
-function checkAll(){DATA.forEach((g,gi)=>g.items.forEach((_,ji)=>localStorage.setItem(key(gi,ji),'1')));render()}
-buildTabs();render();
-</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>other · 學習筆記合集</title>
+<style>*{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Noto Sans JP","Noto Sans KR",sans-serif;background:#fffefb;color:#18181b}
+header{position:sticky;top:0;background:rgba(255,254,251,.9);backdrop-filter:blur(12px);border-bottom:1px solid #ede8df}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:14px}.top a{color:#6b6e76;text-decoration:none}
+.hero{border:1px solid #ede8df;border-radius:24px;background:#fff;padding:28px;margin:20px 0;box-shadow:0 10px 40px rgba(27,25,22,.06)}
+.hero h1{font-family:Georgia,serif;font-size:64px;line-height:.9;margin:8px 0;letter-spacing:-2px}.hero p{color:#6b6e76;margin:6px 0 0}
+.badge{display:inline-block;background:#18181b;color:#fff;border-radius:999px;padding:5px 12px;font-size:11px}
+section{margin:28px 0} h2{font-size:22px;margin:0 0 4px} .sub{color:#a1a1aa;font-size:12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+a.card{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #ede8df;border-radius:16px;background:#fff;padding:16px;text-decoration:none;color:#18181b;box-shadow:0 2px 8px rgba(27,25,22,.04)}
+a.card b{font-family:monospace;font-size:13px;word-break:break-all} a.card small{display:block;color:#a1a1aa;font-size:11px;margin-top:4px}
+.tag{font-size:10px;background:#eef5fc;color:#5a8ab5;border-radius:999px;padding:3px 8px;white-space:nowrap}.tag.beige{background:#fffbf0;color:#b08c4f}.tag.pink{background:#fff1f3;color:#be5a7a}.tag.green{background:#eef7ee;color:#4a7a4a}.tag.red{background:#fff1f1;color:#b05a5a}
+.go{width:28px;height:28px;flex-shrink:0;border:1px solid #ede8df;border-radius:50%;display:grid;place-items:center}
+.note{background:#fffbf0;border:1px dashed #e4dfd6;border-radius:16px;padding:16px;font-size:13px;color:#6b6e76;line-height:1.7}.note b{color:#18181b} footer{border-top:1px solid #ede8df;padding:18px 0;font-size:11px;color:#a1a1aa;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+input{width:100%;padding:13px 16px;border:1px solid #e4dfd6;border-radius:999px;font-size:15px;outline:none;background:#fff}
+@media(max-width:600px){.hero h1{font-size:48px}}</style></head><body>
+<header><div class="wrap top"><span><b>kong123485-beep</b> <span style="color:#a1a1aa">/ other</span></span><a href="https://github.com/kong123485-beep/other" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main class="wrap"><div class="hero"><span class="badge">STUDY ARCHIVE</span><h1>other</h1><p>日本・韓國・談判・中國四大名著 — 學習筆記合集<br><span style="font-size:14px">Japan · Korea · Negotiations · Chinese Classics</span></p><p style="margin-top:16px"><input id="q" placeholder="依檔名搜尋 — 例如：N5、Grammar、Korea、Negotiations、四大名著…" oninput="filter()"></p></div>
+<section><h2>日本・韓國每日新聞 / 中心</h2><div class="sub">Japan & Korea · Daily Press / Hub</div><div class="grid">
+<a class="card" href="./Japan-Korea-Daily-Press.html"><span><b>Japan-Korea-Daily-Press.html</b><small>日本・韓國每日新聞 / Japan-Korea Daily Press</small></span><span><span class="tag">Daily</span> <span class="go">↗</span></span></a>
+<a class="card" href="./Korea-Hub.html"><span><b>Korea-Hub.html</b><small>韓國中心 / Korea Hub</small></span><span><span class="tag">Hub</span> <span class="go">↗</span></span></a>
+</div></section>
+<section><h2>日語文法・JLPT</h2><div class="sub">Japanese Grammar · 日本語文法</div><div class="grid">
+<a class="card" href="./JLPT_x5f_N3_x5f_checklist.html"><span><b>JLPT_x5f_N3_x5f_checklist.html</b><small>N3 溫書清單 · Checklist · 輕量手機版</small></span><span><span class="tag beige">NEW · N3 Checklist</span> <span class="go">↗</span></span></a>
+<a class="card" href="./N5-N4-Grammar-A4.html"><span><b>N5-N4-Grammar-A4.html</b><small>N5–N4 文法 · A4</small></span><span><span class="tag beige">NEW · N5–N4</span> <span class="go">↗</span></span></a>
+<a class="card" href="./N3-N2-N1-Grammar-A4.html"><span><b>N3-N2-N1-Grammar-A4.html</b><small>N3–N2–N1 文法 · A4</small></span><span><span class="tag beige">NEW · N3–N1</span> <span class="go">↗</span></span></a>
+<a class="card" href="./N4_x5f_video_x5f_all.html"><span><b>N4_x5f_video_x5f_all.html</b><small>N4 影片合集 · N4 Video All</small></span><span><span class="tag beige">NEW · N4 Video</span> <span class="go">↗</span></span></a>
+<a class="card" href="./N4_x5f_speaking_x5f_practice.html"><span><b>N4_x5f_speaking_x5f_practice.html</b><small>N4 口語轉換練習 · 書面語 → 街頭口語 · 4段影片版</small></span><span><span class="tag beige">NEW · N4 Speaking</span> <span class="go">↗</span></span></a>
+<a class="card" href="./N4_Ginza_Street_Interview.html"><span><b>N4_Ginza_Street_Interview.html</b><small>N4 銀座街訪篇 · 年収聞いていいですか？ / 綺麗すぎませんか？ / 〜らしい</small></span><span><span class="tag beige">NEW · N4 Ginza</span> <span class="go">↗</span></span></a>
+<a class="card" href="./japanese_study_notes.html"><span><b>japanese_study_notes.html</b><small>日語學習筆記 / Japanese Study Notes</small></span><span><span class="tag beige">NEW · Notes</span> <span class="go">↗</span></span></a>
+<a class="card" href="./JRE-AO-EO-A4-V2.html"><span><b>JRE-AO-EO-A4-V2.html</b><small>JRE AO / EO · A4 V2</small></span><span><span class="tag beige">NEW</span> <span class="go">↗</span></span></a>
+<a class="card" href="./CRE-AT-35-A4-APII-Large-V5.html"><span><b>CRE-AT-35-A4-APII-Large-V5.html</b><small>CRE-AT-35 · A4 APII Large V5</small></span><span><span class="tag beige">NEW</span> <span class="go">↗</span></span></a>
+<a class="card" href="./Jrenotes.html"><span><b>Jrenotes.html</b><small>JR 筆記 / Jre Notes</small></span><span><span class="tag pink">Notes</span> <span class="go">↗</span></span></a>
+</div></section>
+<section><h2>中國四大名著</h2><div class="sub">Chinese Classics · 四大名著</div><div class="grid">
+<a class="card" href="./four_x5f_classics_x5f_notes.html"><span><b>four_x5f_classics_x5f_notes.html</b><small>中國四大名著重點 / Four Classics Notes</small></span><span><span class="tag red">NEW · 四大名著</span> <span class="go">↗</span></span></a>
+</div></section>
+<section><h2>談判</h2><div class="sub">Negotiations · 交渉</div><div class="grid">
+<a class="card" href="./Stages-Of-Negotiations%20(1).html"><span><b>Stages-Of-Negotiations (1).html</b><small>談判階段 / Stages Of Negotiations</small></span><span><span class="tag green">Negotiation</span> <span class="go">↗</span></span></a>
+</div></section>
+<div class="note"><b>呢版跟返你最新 screenshot 嘅 repo 嚟寫（共 15 個內容 file）：</b><br>✅ 新增 <code>JLPT_x5f_N3_x5f_checklist.html</code>，檔名照抄全名，包括 <code>_x5f_</code>，唔好改做底線。</div>
+</main><footer class="wrap"><span>kong123485-beep / other</span><span>© 2026 · 15 files + README.md</span></footer>
+<script>function filter(){var q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('a.card').forEach(function(c){c.style.display=c.textContent.toLowerCase().includes(q)?'flex':'none';});}</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
