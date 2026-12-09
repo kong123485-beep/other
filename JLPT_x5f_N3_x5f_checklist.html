@@ -1,103 +1,140 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JLPT N3 打卡表 - 12月到7月4日</title>
+<html lang="zh-Hant-HK"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N3 溫書打卡 Tracker · N4+N3 語法歸納整理</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#FFFDF5;color:#222;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;font-size:18px;line-height:1.6}
-.wrap{max-width:860px;margin:0 auto;padding:18px 14px 60px}
-h1{font-size:30px;margin:6px 0} .sub{color:#666;font-size:16px}
-.card{background:#fff;border:1px solid #eee;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-h2{font-size:22px;margin:0 0 8px} h3{font-size:18px;margin:14px 0 6px}
-.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:14px;margin-right:6px;color:#fff}
-.b1{background:#3B82F6}.b2{background:#F97316}.b3{background:#16A34A}.b4{background:#9333EA}
-label{display:flex;gap:10px;align-items:flex-start;padding:10px 6px;border-bottom:1px dashed #eee;cursor:pointer}
-label:last-child{border:none} input{width:24px;height:24px;margin-top:3px;flex-shrink:0}
-small{color:#666;font-size:14px;display:block}
-#bar{height:14px;background:#eee;border-radius:99px;overflow:hidden}#fill{height:100%;width:0;background:#F97316;transition:.3s}
-button{padding:10px 16px;border-radius:10px;border:1px solid #ddd;background:#fff;font-size:16px}
-.ref{background:#FFF7ED;border-left:5px solid #F97316;padding:12px;border-radius:10px;margin:10px 0}
-@media print{button{display:none}}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:#fffaf0;color:#222;line-height:1.6}
+header{padding:20px 16px 12px;background:#fff3d6;border-bottom:3px solid #ffcc33;position:sticky;top:0;z-index:10}
+h1{font-size:26px;margin:0} .sub{font-size:16px;color:#666;margin-top:6px}
+.progress{height:18px;background:#eee;border-radius:99px;overflow:hidden;margin:12px 0 6px} .bar{height:100%;background:#ffaa00;width:0%;transition:.3s}
+.wrap{padding:14px;max-width:820px;margin:auto;padding-bottom:80px}
+.card{background:#fff;border:2px solid #ffe08a;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card h2{font-size:22px;margin:0 0 6px} .tag{display:inline-block;background:#fff0b3;border-radius:99px;padding:2px 10px;font-size:14px;margin-right:6px}
+.item{display:flex;gap:12px;align-items:flex-start;background:#fffdf5;border:1.5px solid #eee;border-radius:14px;padding:12px;margin:10px 0}
+.item input{width:26px;height:26px;margin-top:4px;flex-shrink:0;accent-color:#ff9900}
+.item b{font-size:18px} .jp{font-size:17px;color:#b35a00} .ex{font-size:15px;color:#555;background:#fff8e1;padding:8px 10px;border-radius:10px;margin-top:6px}
+.small{font-size:14px;color:#777} .btn{width:100%;padding:14px;font-size:18px;border:0;border-radius:14px;background:#ffcc33;font-weight:700;margin-top:10px}
+h3{font-size:20px;margin:22px 0 8px;border-left:6px solid #ffaa00;padding-left:10px}
+details{margin:8px 0} summary{font-size:18px;font-weight:700;cursor:pointer;padding:10px;background:#fff8e1;border-radius:12px}
+.note{background:#eef7ff;border:2px solid #bfe0ff;border-radius:14px;padding:14px;font-size:16px}
 </style></head>
-<body><div class="wrap">
-<h1>📚 JLPT N3 打卡表</h1><p class="sub">考試：2027年7月4日（日）・每日目標：單字20分鐘 + 文法30分鐘 ・ 星期六複習 ・ 星期日休息</p>
-<div class="card"><b>進度：<span id="pct">0%</span></b><div id="bar"><div id="fill"></div></div><p><button onclick="clearAll()">重設全部</button> <small>打剔會自動儲存喺呢個瀏覽器</small></p></div>
-<div class="card"><h2>📖 4本書分工</h2>
-<p><span class="tag b1">N4 1200</span> 清舊債・12月快掃</p>
-<p><span class="tag b2">N3 2100</span> 背單字・1-4月・18 Topic</p>
-<p><span class="tag b3">小狸文法</span> 明概念・1-4月・CH1-CH15</p>
-<p><span class="tag b4">全科總整理</span> 操卷・5-6月・4單元</p></div>
+<body>
+<header><h1>📚 N3 溫書打卡 Tracker</h1><div class="sub">目標：7月 JLPT N3 · 主力：N3 語法歸納整理 268點 · 複習：N4 116點</div>
+<div class="progress"><div class="bar" id="bar"></div></div><div id="pct" class="small">進度：0%</div>
+<button class="btn" onclick="resetAll()">↺ 重置全部打卡</button></header>
+<div class="wrap">
 
-<div class="card"><h2>🗓️ 12月 — 快掃期</h2>
-<h3>第1週：屋企+出街</h3>
-<label><input type="checkbox"><span><b>N4 Topic 1 寮・家</b><small>紅板遮住自測，識嘅跳過</small></span></label>
-<label><input type="checkbox"><span><b>N4 Topic 2 店</b></span></label>
-<label><input type="checkbox"><span><b>N4 Topic 3 学校</b> + 小狸 CH1 名詞 + CH2 助詞</span></label>
-<label><input type="checkbox"><span><b>N4 Topic 4 町</b></span></label>
-<h3>第2週</h3>
-<label><input type="checkbox"><span><b>N4 Topic 5 病院</b><small>N3健康Topic會再考，要識</small></span></label>
-<label><input type="checkbox"><span><b>N4 Topic 6 駅</b></span></label>
-<label><input type="checkbox"><span><b>N4 Topic 7 観光地</b></span></label>
-<label><input type="checkbox"><span><b>N4 Topic 8 山・海/公園 + Topic 9 ジム・グラウンド</b></span></label>
-<h3>第3週</h3>
-<label><input type="checkbox"><span><b>N4 Topic 10 訪問先</b><small>開始有敬語，慢啲</small></span></label>
-<label><input type="checkbox"><span><b>N4 Topic 11 インターネット</b></span></label>
-<label><input type="checkbox"><span><b>N4 Topic 12 職場</b><small>N3 Topic14仕事前身</small></span></label>
-<label><input type="checkbox"><span><b>N4 Topic 13 ふろく + Topic 14 祭り</b></span></label>
-<h3>第4週：複習</h3>
-<label><input type="checkbox"><span><b>全本快速掃一次，只溫答錯嗰啲</b></span></label>
-<label><input type="checkbox"><span><b>小狸 CH3 形容詞 + CH4 動詞變化 + CH5 重要句型</b></span></label>
+<div class="note"><b>點用：</b><br>1. N4 區唔使重溫晒，淨係剔你撈亂嗰啲。<br>2. N3 區每課：睇歸納 → 做全解 → 即做練習 → 錯題mark低。<br>3. 打卡會自動儲存喺呢部機，下次開返都仲喺度。</div>
+
+<div class="card"><h2>📖 書目一覽</h2>
+<div><span class="tag">新增</span><b>N4 語法歸納整理 + 全解全練</b> — 116語法 + 27辨析 + 2回模擬</div>
+<div style="margin-top:10px"><span class="tag">新增 · 主力</span><b>N3 語法歸納整理 + 全解全練</b> — 268語法 + 辨析 + 3回模擬</div>
+<div style="margin-top:10px"><span class="tag">詞彙</span><b>N4 合格1200 / N3 合格2100</b></div>
+<div style="margin-top:10px"><span class="tag">觀念</span><b>小狸日語 觀念文法書</b> — 用嚟打通觀念，唔好死記</div></div>
+
+<h3>🔁 第一區：N4 快速複習（116點 · 只剔弱點）</h3>
+<div class="card">
+<details open><summary>1. 條件 · 假定 — たら / なら / れば / と</summary>
+<label class="item"><input type="checkbox" data-id="n4-1"><span><b>たら = when</b><div class="jp">〜たら / 〜たら〜た</div><div class="ex">例：着いたら連絡して。 / 到了就聯絡我。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n4-2"><span><b>なら = if（對方提出話題）</b><div class="jp">〜なら</div><div class="ex">例：行くなら、早く行って。 / 如果要去就快啲去。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n4-3"><span><b>れば = only if / provided that</b><div class="jp">〜ば / 〜れば</div><div class="ex">例：見れば分かる。 / 睇到就明。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n4-4"><span><b>と = once / whenever（必然結果）</b><div class="jp">〜と</div><div class="ex">例：押すと開く。 / 一撳就開。</div></span></label>
+</details>
+<details><summary>2. て形三兄弟 — ている / てある / ておく</summary>
+<label class="item"><input type="checkbox" data-id="n4-5"><span><b>ている = 進行中 / 狀態 / 習慣</b><div class="ex">今、勉強している。/ 正在溫書。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n4-6"><span><b>てある = 已經有人做咗，狀態留低（他動詞）</b><div class="ex">窓が開けてある。/ 窗開咗喺度。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n4-7"><span><b>ておく = 預先做定 / 暫時放低</b><div class="ex">予約しておく。/ 預先book定。</div></span></label>
+</details>
+<details><summary>3. 使役 · 被動 · 使役被動</summary>
+<label class="item"><input type="checkbox" data-id="n4-8"><span><b>使役形：叫人做 / 允許</b><div class="jp">〜させる</div><div class="ex">先生が学生に読ませた。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n4-9"><span><b>被動形：俾人…</b><div class="jp">〜られる / 〜れる</div><div class="ex">雨に降られた。/ 俾雨淋到。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n4-10"><span><b>使役被動長形：〜させられる</b><div class="ex">無理やり行かせられた。/ 俾人迫去。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n4-11"><span><b>使役被動短形：〜される（1段 / カ變）</b><div class="ex">食べさせられた → 食べされた（口語短形）/ 俾人迫食。</div></span></label>
+</details>
+<details><summary>4. 口語轉書面（N4 → 正式文）</summary>
+<label class="item"><input type="checkbox" data-id="n4-12"><span><b>てしまう → ちゃう / じゃう</b><div class="ex">忘れちゃった → 忘れてしまった</div></span></label>
+<label class="item"><input type="checkbox" data-id="n4-13"><span><b>ている → てる</b><div class="ex">してる → している</div></span></label>
+<label class="item"><input type="checkbox" data-id="n4-14"><span><b>なければならない → なきゃ</b><div class="ex">行かなきゃ → 行かなければならない</div></span></label>
+<label class="item"><input type="checkbox" data-id="n4-15"><span><b>たら → 〜場合は / でも → 〜ても</b><div class="ex">雨の場合は、〜ても中止しません。</div></span></label>
+</details>
+<div class="small">其餘 N4 116點：喺書入面逐課剔，呢度先放最易錯嘅 15 點做起點。你溫完呢區就可以直接入 N3。</div>
 </div>
 
-<div class="card"><h2>🗓️ 1月-2月 — N3主力期</h2>
-<label><input type="checkbox"><span><b>1月第1週</b> 小狸 CH6-1存在句+6-2する + N3 Topic1食事 + Topic2家事</span></label>
-<label><input type="checkbox"><span><b>1月第2週</b> CH6-3自他動詞 + Topic3買い物 + Topic4ファッション</span></label>
-<label><input type="checkbox"><span><b>1月第3週</b> CH6-4授受動詞 + Topic5テクノロジー + Topic6流行</span></label>
-<label><input type="checkbox"><span><b>1月第4週</b> CH6-5可能形+6-6使役形 + Topic7人づきあい</span></label>
-<label><input type="checkbox"><span><b>2月第1週</b> CH6-7被動形+6-8使役被動 + Topic8スポーツ + Topic9動物</span></label>
-<label><input type="checkbox"><span><b>2月第2週</b> CH6-9条件形 + Topic10町 + Topic11天気</span></label>
-<label><input type="checkbox"><span><b>2月第3週</b> CH7時態 + CH8ている + Topic12旅行</span></label>
-<label><input type="checkbox"><span><b>2月第4週</b> CH9進行階段 + CH10說話者態度 + Topic13学校</span></label>
+<h3>🎯 第二區：N3 主力（268點 · 分 6 大組）</h3>
+
+<div class="card"><h2>Group A：條件 · 逆接 · 讓步</h2>
+<label class="item"><input type="checkbox" data-id="n3-a1"><span><b>〜ば〜ほど</b><div class="jp">越…越…</div><div class="ex">読めば読むほど面白い。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-a2"><span><b>〜とすれば / 〜としたら</b><div class="jp">假如…的話</div><div class="ex">行くとしたら、明日がいい。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-a3"><span><b>〜にしても / 〜にしろ</b><div class="jp">即使…也</div><div class="ex">安いにしても、買いません。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-a4"><span><b>〜にもかかわらず</b><div class="jp">儘管…仍然</div><div class="ex">雨にもかかわらず、行った。</div></span></label>
 </div>
 
-<div class="card"><h2>🗓️ 3月-4月 — 考試重災區</h2>
-<label><input type="checkbox"><span><b>3月第1週</b> CH11-1和語+11-2尊敬語 + Topic14仕事 <small>記得3-4月報名</small></span></label>
-<label><input type="checkbox"><span><b>3月第2週</b> CH11-3謙讓語+11-4丁寧語 + Topic14重溫</span></label>
-<label><input type="checkbox"><span><b>3月第3週</b> CH11-5美化語 + Topic15人生</span></label>
-<label><input type="checkbox"><span><b>3月第4週</b> CH12副詞 + Topic16健康</span></label>
-<label><input type="checkbox"><span><b>4月第1週</b> CH13接續詞 + Topic17マナー</span></label>
-<label><input type="checkbox"><span><b>4月第2週</b> CH14複合格助詞 + Topic17重溫</span></label>
-<label><input type="checkbox"><span><b>4月第3週</b> CH15易混淆前半 + Topic18社会</span></label>
-<label><input type="checkbox"><span><b>4月第4週</b> CH15後半 + Topic18重溫</span></label>
+<div class="card"><h2>Group B：原因 · 理由 · 判斷</h2>
+<label class="item"><input type="checkbox" data-id="n3-b1"><span><b>〜ために vs 〜ように（目的）</b><div class="ex">ために = 意志動詞 + 肯定；ように = 無意志 / 否定 / 可能形</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-b2"><span><b>〜はず vs 〜わけ</b><div class="ex">はず = 預期應該；わけ = 道理上必然 / 解釋</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-b3"><span><b>〜にほかならない</b><div class="jp">無非是…</div><div class="ex">これは努力の結果にほかならない。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-b4"><span><b>〜ざるを得ない</b><div class="jp">不得不…</div><div class="ex">行かざるを得ない。</div></span></label>
 </div>
 
-<div class="card"><h2>🗓️ 5月 — 全科總整理</h2>
-<label><input type="checkbox"><span><b>5月第1週</b> 第一單元 文字・語彙：訓讀/音讀/四字詞/副詞等，錯咗翻N3 2100</span></label>
-<label><input type="checkbox"><span><b>5月第2週</b> 第一單元 實力測驗，計時做</span></label>
-<label><input type="checkbox"><span><b>5月第3週</b> 第二單元 文法：接續詞/複合助詞/敬語，錯咗翻小狸</span></label>
-<label><input type="checkbox"><span><b>5月第4週</b> 第二單元 實力測驗，計時做</span></label>
+<div class="card"><h2>Group C：進行 · 變化 · 持續</h2>
+<label class="item"><input type="checkbox" data-id="n3-c1"><span><b>〜つつある</b><div class="jp">正在…（書面）</div><div class="ex">改善しつつある。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-c2"><span><b>〜かけ / 〜かける</b><div class="jp">做到一半</div><div class="ex">読みかけの本。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-c3"><span><b>〜っぱなし</b><div class="jp">一直…放任不管</div><div class="ex">つけっぱなしにしないで。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-c4"><span><b>〜て以来 / 〜てから</b><div class="ex">以来 = 之後一直；から = 之後（可中斷）</div></span></label>
 </div>
 
-<div class="card"><h2>🗓️ 6月-7月3日 — 衝刺</h2>
-<label><input type="checkbox"><span><b>6月第1週</b> 第三單元 讀解：短文→中文→長文，先睇問題再睇文</span></label>
-<label><input type="checkbox"><span><b>6月第2週</b> 第四單元 聽解：即時應答聽一次就要揀</span></label>
-<label><input type="checkbox"><span><b>6月第3週</b> 全科模擬日：四單元實力測驗一次過做，模擬考試時間</span></label>
-<label><input type="checkbox"><span><b>6月第4週-7月3日</b> 只溫錯題簿 + 死亡名單，早啲瞓，唔開新課</span></label>
-<label><input type="checkbox"><span><b>7月4日 考試，加油！</b></span></label>
+<div class="card"><h2>Group D：可能 · 困難 · 限度</h2>
+<label class="item"><input type="checkbox" data-id="n3-d1"><span><b>〜かねる</b><div class="jp">難以…</div><div class="ex">断りかねる。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-d2"><span><b>〜得る / 〜得ない</b><div class="jp">有可能 / 沒可能</div><div class="ex">あり得ない。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-d3"><span><b>〜わけにはいかない</b><div class="jp">不能…（有理由 / 立場）</div><div class="ex">休むわけにはいかない。</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-d4"><span><b>〜にすぎない</b><div class="jp">只不過是…</div><div class="ex">これは冗談にすぎない。</div></span></label>
 </div>
 
-<div class="card"><h2>💡 使役被動 3種意思</h2>
-<div class="ref"><b>1. 被逼做：</b>母に野菜を食べさせられた（唔想食）</div>
-<div class="ref"><b>2. 覺得煩：</b>子どもに泣かせられた（俾佢喊到好煩）</div>
-<div class="ref"><b>3. 受恩惠：</b>先生に本を読ませていただいた（好彩俾我睇）</div>
-<p><small>N4只學識變形，N3考分意思。形：させる + られる = させられる</small></p></div>
+<div class="card"><h2>Group E：傳聞 · 樣態 · 推測</h2>
+<label class="item"><input type="checkbox" data-id="n3-e1"><span><b>〜そうだ（傳聞）vs 〜そうだ（樣態）</b><div class="ex">傳聞 = 普通形 + そうだ；樣態 = ます去ます + そうだ</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-e2"><span><b>〜らしい / 〜っぽい / 〜みたい</b><div class="ex">らしい = 根據客觀；っぽい = 帶有…氣息；みたい = 主觀似</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-e3"><span><b>〜かもしれない / 〜にちがいない</b><div class="ex">かもしれない = 可能；にちがいない = 一定</div></span></label>
+</div>
 
-<div class="card"><h2>💡 N4 vs N3</h2><p><b>假定：</b>N4識用たら/と/ば/なら；N3要分邊個先自然</p><p><b>授受：</b>N4あげる/くれる/もらう；N3要識敬語版 差し上げる/くださる/いただく</p><p><b>ている/てある/ておく：</b>N4識意思；N3考長句入面點解用邊個</p></div>
+<div class="card"><h2>Group F：N3 模擬試 · 錯題本</h2>
+<label class="item"><input type="checkbox" data-id="n3-f1"><span><b>N3 模擬試 1（書入面第 1 回）</b><div class="ex">做完記低分數同錯題編號：____分</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-f2"><span><b>N3 模擬試 2（書入面第 2 回）</b><div class="ex">分數：____分</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-f3"><span><b>N3 模擬試 3（書入面第 3 回）</b><div class="ex">分數：____分</div></span></label>
+<label class="item"><input type="checkbox" data-id="n3-f4"><span><b>N4 模擬試 1 + 2（複習用）</b><div class="ex">分數：____分 / ____分</div></span></label>
+</div>
+
+<h3>📅 建議節奏（到 7月考試）</h3>
+<div class="card">
+<b>每日 30-45分鐘：</b><br>10分鐘 N4 複習 + 20分鐘 N3 新課 + 10分鐘做練習<br><br>
+<b>每週：</b> 完成 1 個 Group + 1 次 合格2100 詞彙測驗<br><br>
+<b>每月：</b> 做 1 回 N3 模擬試，錯題要重做一次
+</div>
+
 </div>
 <script>
 const boxes=[...document.querySelectorAll('input[type=checkbox]')];
-function save(){localStorage.setItem('jlpt-n3-check', boxes.map(b=>b.checked?1:0).join(''));update()}
-function update(){let d=boxes.filter(b=>b.checked).length;let p=Math.round(d/boxes.length*100);document.getElementById('pct').textContent=d+'/'+boxes.length+' ・ '+p+'%';document.getElementById('fill').style.width=p+'%'}
-boxes.forEach((b,i)=>{b.onchange=save});
-let s=localStorage.getItem('jlpt-n3-check');if(s){boxes.forEach((b,i)=>b.checked=s[i]==='1')}
-function clearAll(){boxes.forEach(b=>b.checked=false);save()}
-update();
-</script></body></html>
+function save(){let s={};boxes.forEach(b=>s[b.dataset.id]=b.checked);localStorage.setItem('n3_tracker_v2',JSON.stringify(s));update();}
+function update(){let done=boxes.filter(b=>b.checked).length;let pct=Math.round(done/boxes.length*100);document.getElementById('bar').style.width=pct+'%';document.getElementById('pct').textContent='進度：'+done+' / '+boxes.length+' · '+pct+'%';}
+function resetAll(){if(confirm('確定重置全部？')){boxes.forEach(b=>b.checked=false);save();}}
+let saved=JSON.parse(localStorage.getItem('n3_tracker_v2')||'{}');boxes.forEach(b=>{if(saved[b.dataset.id])b.checked=true;b.addEventListener('change',save)});update();
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
