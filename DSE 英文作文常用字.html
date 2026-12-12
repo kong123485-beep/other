@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>DSE 英文作文常用字</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,650;1,6..72,500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  button, input { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#eef1f8; --card:#ffffff; --ink:#17203a; --muted:#5b657d; --line:#d9deeb;
+    --accent:#2f4bff; --accent-ink:#ffffff; --amber:#f5a800; --ex-bg:#f2f4fc;
+    --chip:#ffffff; --shadow:0 1px 2px rgba(23,32,58,.06),0 8px 24px rgba(23,32,58,.06);
+    --mark:#ffe08a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1322; --card:#1a2036; --ink:#eef1fb; --muted:#a6aec6; --line:#2c3450;
+      --accent:#7d92ff; --accent-ink:#0f1322; --amber:#ffb52e; --ex-bg:#141a2e;
+      --chip:#1a2036; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+      --mark:#8a6400;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 64px}
+
+  /* ---------- intro ---------- */
+  .intro{padding:30px 2px 18px;max-width:760px}
+  .intro h1{font-size:clamp(26px,4.5vw,38px);line-height:1.25;margin:0 0 10px;font-weight:900;letter-spacing:.01em}
+  .intro h1 .en{font-family:"Newsreader",Georgia,serif;font-weight:650}
+  .intro p{margin:0;color:var(--muted);font-size:16px;line-height:1.75}
+  .intro p b{color:var(--ink)}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:14px;color:var(--muted)}
+  .stat b{color:var(--ink);font-size:16px}
+
+  /* ---------- sticky search ---------- */
+  .searchbar{position:sticky;top:0;z-index:30;background:var(--bg);
+    padding:12px 0 10px;border-bottom:1px solid var(--line)}
+  .searchrow{display:flex;gap:10px;align-items:stretch}
+  .searchbox{flex:1;position:relative;display:flex}
+  .searchbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+  #q{flex:1;width:100%;font:inherit;font-size:17px;color:var(--ink);
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:12px 44px 12px 44px;outline:none;min-height:52px}
+  #q:focus{border-color:var(--accent)}
+  #q::placeholder{color:var(--muted)}
+  #q::-webkit-search-cancel-button{display:none}
+  #clearQ{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:40px;height:40px;border:0;border-radius:10px;background:transparent;
+    color:var(--muted);font-size:20px;cursor:pointer;display:none}
+  #clearQ.show{display:block}
+  .toolrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+  .tool{font:inherit;font-size:14.5px;font-weight:500;cursor:pointer;
+    background:var(--chip);color:var(--ink);border:1.5px solid var(--line);
+    border-radius:999px;padding:8px 16px;min-height:40px;transition:border-color .15s,background .15s}
+  .tool:hover{border-color:var(--accent)}
+  .tool[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .count{margin-left:auto;color:var(--muted);font-size:14px}
+  .count b{color:var(--ink)}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid;grid-template-columns:232px 1fr;gap:26px;margin-top:22px;align-items:start}
+  aside{position:sticky;top:132px}
+  aside h2{font-size:14px;color:var(--muted);margin:2px 4px 10px;font-weight:700;letter-spacing:.08em}
+  .cats{display:flex;flex-direction:column;gap:4px}
+  .catbtn{font:inherit;text-align:left;cursor:pointer;border:1.5px solid transparent;background:transparent;
+    color:var(--ink);border-radius:12px;padding:10px 12px;min-height:44px;
+    display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:500;width:100%}
+  .catbtn:hover{background:var(--card)}
+  .catbtn .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .catbtn .n{margin-left:auto;color:var(--muted);font-size:13px}
+  .catbtn[aria-pressed="true"]{background:var(--card);border-color:var(--line);font-weight:700;box-shadow:var(--shadow)}
+  .catbtn[aria-pressed="true"] .n{color:var(--accent)}
+
+  /* ---------- cards ---------- */
+  .group{margin-bottom:34px;scroll-margin-top:140px}
+  .group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 14px}
+  .group-head .dot{width:11px;height:11px;border-radius:50%;align-self:center}
+  .group-head h2{font-size:21px;margin:0;font-weight:900}
+  .group-head .en{font-family:"Newsreader",Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+  .group-head .n{color:var(--muted);font-size:13.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+  .card.flash{outline:3px solid var(--amber);outline-offset:2px}
+  .card-top{display:flex;align-items:flex-start;gap:8px}
+  .word{font-family:"Newsreader",Georgia,serif;font-size:25px;font-weight:650;line-height:1.2;margin:0}
+  .pos{font-family:"Newsreader",Georgia,serif;font-style:italic;color:var(--muted);font-size:15px;white-space:nowrap;padding-top:6px}
+  .star{margin-left:auto;flex:none;width:40px;height:40px;border-radius:10px;cursor:pointer;
+    border:1.5px solid var(--line);background:transparent;color:var(--muted);font-size:19px;line-height:1}
+  .star[aria-pressed="true"]{color:var(--amber);border-color:var(--amber)}
+  .zh{font-size:17px;font-weight:700;line-height:1.5}
+  body.hide-zh .zh{filter:blur(7px);cursor:pointer;user-select:none;-webkit-user-select:none}
+  body.hide-zh .zh.revealed{filter:none}
+  .ex{background:var(--ex-bg);border-radius:10px;padding:12px 14px;
+    font-family:"Newsreader",Georgia,serif;font-size:16.5px;line-height:1.6}
+  .note{font-size:13.5px;color:var(--muted);line-height:1.65}
+  .note b{color:var(--ink);font-weight:700}
+  .card-foot{margin-top:auto;padding-top:4px;display:flex;gap:8px;align-items:center}
+  .copy{font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;min-height:38px;
+    background:transparent;color:var(--accent);border:1.5px solid var(--line);
+    border-radius:999px;padding:6px 14px}
+  .copy:hover{border-color:var(--accent)}
+  mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+
+  .empty{display:none;text-align:center;padding:64px 20px;color:var(--muted)}
+  .empty.show{display:block}
+  .empty p{font-size:17px;line-height:1.7;margin:0 0 18px}
+  .empty button{font:inherit;font-weight:700;cursor:pointer;min-height:44px;
+    background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:10px 24px}
+
+  .tips{margin-top:10px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .tips h2{margin:0 0 12px;font-size:19px;font-weight:900}
+  .tips ul{margin:0;padding-left:20px;line-height:1.9;color:var(--muted);font-size:15px}
+  .tips li b{color:var(--ink)}
+  footer{margin-top:26px;color:var(--muted);font-size:13.5px;line-height:1.7;text-align:center}
+
+  @media (max-width:820px){
+    .layout{grid-template-columns:1fr;gap:16px}
+    aside{position:static}
+    aside h2{display:none}
+    .cats{flex-direction:row;flex-wrap:wrap}
+    .catbtn{width:auto;border-color:var(--line);background:var(--chip);padding:8px 14px;min-height:42px}
+    .catbtn .n{display:none}
+    .count{margin-left:0;width:100%}
+  }
+  @media print{
+    .searchbar,aside,.star,.copy,.toolrow{display:none!important}
+    body{background:#fff}
+    .layout{grid-template-columns:1fr}
+    .card{box-shadow:none;break-inside:avoid}
+    body.hide-zh .zh{filter:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="intro">
+    <h1>DSE 英文作文常用字<br><span class="en">Write better, not longer.</span></h1>
+    <p>唔好再成篇都係 <b>very good</b>、<b>many people think</b>。呢度按作文用途分好類，每個詞都有中文解釋同例句——搜尋英文或中文都得，撳星號收藏今次想背嘅字，開「遮住中文」仲可以自己考自己。</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="searchbar">
+    <div class="searchrow">
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="搜尋英文或中文… 例如：然而" aria-label="搜尋詞彙" autocomplete="off" />
+        <button id="clearQ" aria-label="清除搜尋">×</button>
+      </div>
+    </div>
+    <div class="toolrow">
+      <button class="tool" id="hideZh" aria-pressed="false">遮住中文（自測）</button>
+      <button class="tool" id="favOnly" aria-pressed="false">★ 只看星號</button>
+      <button class="tool" id="randomBtn">隨機抽一個</button>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside>
+      <h2>分類</h2>
+      <nav class="cats" id="cats" aria-label="詞彙分類"></nav>
+    </aside>
+
+    <main>
+      <div id="results"></div>
+      <div class="empty" id="empty">
+        <p id="emptyText">搵唔到符合嘅詞彙，試下換個關鍵字。</p>
+        <button id="resetBtn">清除搜尋同篩選</button>
+      </div>
+
+      <section class="tips">
+        <h2>點樣用先入腦？</h2>
+        <ul>
+          <li><b>一次背一類：</b>例如今個星期專攻「連接詞」，寫練習時刻意用齊 5 個。</li>
+          <li><b>連例句一齊背：</b>記住詞彙點樣同其他字搭配（collocation），唔好只背中文意思。</li>
+          <li><b>遮住中文自測：</b>望住英文講出意思，撳一下中文先揭曉，錯嘅就加星號重溫。</li>
+          <li><b>唔好貪多：</b>一篇作文用得準 8–10 個進階詞，已經好過堆砌生字。</li>
+        </ul>
+      </section>
+      <footer>例句以英式拼寫為準（favour、organise 等），配合 HKDSE 英文寫作要求。</footer>
+    </main>
+  </div>
+</div>
+
+<script>
+var CATS = [
+  ["link",    "連接詞",       "Linking Words",          "#2f4bff"],
+  ["opinion", "表達意見",     "Opinions & Arguments",   "#8a3ffc"],
+  ["cause",   "原因與結果",   "Cause & Effect",         "#d64570"],
+  ["pros",    "優劣與比較",   "Pros, Cons & Comparison","#e07b00"],
+  ["solution","建議與解決方法","Suggestions & Solutions","#0a8a5f"],
+  ["formal",  "正式用語",     "Formal Writing",         "#0e7490"],
+  ["open",    "開頭與結尾",   "Opening & Closing",      "#b45309"],
+  ["data",    "數據與趨勢",   "Data & Trends",          "#2563eb"],
+  ["upgrade", "進階替換字",   "Upgrade Your Words",     "#c026d3"],
+  ["describe","描寫與形容",   "Description",            "#65a30d"]
+];
+var CATMAP = {};
+CATS.forEach(function(c){ CATMAP[c[0]] = {name:c[1], en:c[2], color:c[3]}; });
+
+/* [分類, 英文, 詞性, 中文解釋, 例句, 用法提示(可選)] */
+var DATA = [
+/* ---- 連接詞 ---- */
+["link","Moreover","adv.","此外；而且","Moreover, regular exercise improves concentration, which helps students perform better in examinations.","用於補充多一個支持論點，唔好同 however 混淆。"],
+["link","Furthermore","adv.","再者；此外","Furthermore, the scheme will create job opportunities for young people.","語氣比 also 正式，適合議論文。"],
+["link","In addition to","prep. phr.","除……之外（還）","In addition to reducing stress, reading broadens our horizons.","後面接名詞或動名詞（-ing），唔好接完整句子。"],
+["link","However","adv.","然而；可是","The plan sounds attractive. However, it may be too costly to implement.","放句首時後面加逗號；前後係完整句子。"],
+["link","Nevertheless","adv.","儘管如此；不過","The task was extremely difficult; nevertheless, she refused to give up.","比 however 更強烈，強調「即使咁都……」。"],
+["link","On the contrary","phr.","相反地","Far from being lazy, teenagers today are under great pressure. On the contrary, many of them work very hard.","用嚟否定前面嘅講法，唔等於 on the other hand。"],
+["link","Consequently","adv.","因此；結果","He missed the last bus; consequently, he had to walk all the way home.",""],
+["link","As a result of","prep. phr.","由於；因為……的結果","As a result of the heavy rain, the football match was cancelled.","後面接名詞；As a result（無 of）就接完整句子。"],
+["link","In contrast","phr.","相比之下；相反","In contrast, students in rural areas have far fewer learning resources.",""],
+["link","Similarly","adv.","同樣地","Similarly, many parents worry about their children's screen time.",""],
+["link","For instance","phr.","例如","Many endangered species are losing their habitats. For instance, the giant panda...","同 for example 同義，可以交替使用。"],
+["link","In other words","phr.","換句話說","He is the backbone of the team. In other words, the team cannot do without him.","用嚟將複雜嘅講法講得簡單啲。"],
+["link","Meanwhile","adv.","與此同時","Mum was cooking dinner. Meanwhile, I was revising for the test.","表示兩件事同時發生。"],
+["link","Above all","phr.","最重要的是","Above all, we should learn to respect people with different opinions.","放喺結尾強調最重要嘅一點好有效。"],
+
+/* ---- 表達意見 ---- */
+["opinion","I firmly believe that","phr.","我堅信","I firmly believe that students should be given more free time to pursue their interests.","比 I think 更有力，適合議論文表態。"],
+["opinion","It is widely believed that","phr.","人們普遍認為","It is widely believed that a balanced diet is essential for good health.","用被動語態，顯得客觀。"],
+["opinion","From my perspective","phr.","從我的角度來看","From my perspective, online learning can never fully replace face-to-face teaching.",""],
+["opinion","As far as I am concerned","phr.","就我而言","As far as I am concerned, the benefits of the policy far outweigh its drawbacks.",""],
+["opinion","It is undeniable that","phr.","無可否認","It is undeniable that smartphones have changed the way we communicate.",""],
+["opinion","There is no doubt that","phr.","毫無疑問","There is no doubt that Hong Kong students face enormous academic pressure.",""],
+["opinion","To a large extent","phr.","在很大程度上","To a large extent, a child's personality is shaped by his or her family.","避免講到太絕對，顯得有分寸。"],
+["opinion","It goes without saying that","phr.","不言而喻","It goes without saying that honesty is one of the most important virtues.",""],
+["opinion","be in favour of","phr.","贊成；支持","I am in favour of making community service compulsory for secondary school students.","注意英式拼寫 favour；後面接名詞或 -ing。"],
+["opinion","strongly oppose","v. phr.","強烈反對","Many residents strongly oppose the construction of a new landfill near their homes.","oppose 直接接受詞，唔好加 to。"],
+["opinion","Critics argue that","phr.","批評者認為","Critics argue that video games make teenagers violent and lazy.","引出反方意見，再加以反駁。"],
+["opinion","Supporters point out that","phr.","支持者指出","Supporters point out that the tax will encourage people to use public transport.",""],
+["opinion","It is worth noting that","phr.","值得注意的是","It is worth noting that not all students can afford private tutoring.",""],
+["opinion","admittedly","adv.","誠然；不可否認地","Admittedly, the plan has its weaknesses, but it is still worth trying.","先讓步、後反駁，論證更成熟。"],
+
+/* ---- 原因與結果 ---- */
+["cause","due to","prep. phr.","由於；因為","Due to the outbreak of flu, many students were absent from school.","後面接名詞，唔好接完整句子。"],
+["cause","owing to","prep. phr.","由於；因為","Owing to a lack of funding, the project had to be abandoned.","同 due to 同義，較正式。"],
+["cause","stem from","v. phr.","源於；由……造成","Many health problems stem from an unhealthy lifestyle.",""],
+["cause","result in","v. phr.","導致（結果）","Lack of sleep can result in poor concentration in class.","result in + 結果；result from + 原因，唔好撈亂。"],
+["cause","lead to","v. phr.","導致；引致","Excessive use of social media may lead to addiction.","後面接名詞或 -ing。"],
+["cause","contribute to","v. phr.","促成；有助於","Regular revision contributes to better examination results.","好事壞事都可以用。"],
+["cause","give rise to","v. phr.","引起；造成","The new policy has given rise to heated debate among parents.",""],
+["cause","trigger","v.","觸發；引發","The video triggered a wave of criticism on the Internet.",""],
+["cause","be attributed to","v. phr.","歸因於","His success can be attributed to his perseverance and hard work.",""],
+["cause","be the result of","phr.","是……的結果","The traffic jam was the result of a serious accident on the highway.",""],
+["cause","thanks to","prep. phr.","多虧；由於（好事）","Thanks to the volunteers, the elderly centre was renovated within a month.","只用於正面結果。"],
+["cause","be responsible for","phr.","是……的原因；負責","Who is responsible for the pollution of our harbour?",""],
+["cause","The main reason is that","phr.","主要原因是","The main reason is that teenagers are easily influenced by their peers.",""],
+["cause","hence","adv.","因此；所以","The rent is too high; hence, many young couples cannot afford to buy a flat.","較正式嘅 therefore。"],
+
+/* ---- 優劣與比較 ---- */
+["pros","advantage","n.","優點；好處","One advantage of living in the city is the convenient transport network.","an advantage of + -ing / 名詞。"],
+["pros","drawback","n.","缺點；不利之處","The main drawback of online shopping is that we cannot try the products first.","比 disadvantage 更地道。"],
+["pros","benefit from","v. phr.","從……中受惠","Students can benefit greatly from reading English newspapers every day.","benefit 亦可作名詞：the benefits of..."],
+["pros","outweigh","v.","勝過；比……更重要","In my opinion, the benefits of the scheme outweigh its drawbacks.","議論文結尾表態嘅好句。"],
+["pros","on the one hand ... on the other hand","phr.","一方面……另一方面","On the one hand, part-time jobs give students work experience. On the other hand, they may affect their studies.","兩邊都要有內容，唔好只寫一邊。"],
+["pros","the pros and cons","n. phr.","利與弊","Before making a decision, we should weigh up the pros and cons carefully.","weigh up = 權衡。"],
+["pros","whereas","conj.","而；相比之下","Some students prefer studying alone, whereas others learn better in groups.","放喺句中，前面加逗號。"],
+["pros","compared with","phr.","與……相比","Compared with the past, people today lead a much faster pace of life.",""],
+["pros","in comparison with","phr.","與……相比之下","In comparison with buses, the MTR is faster and more reliable.",""],
+["pros","be beneficial to","phr.","對……有益","Doing volunteer work is beneficial to both society and the volunteers themselves.",""],
+["pros","be harmful to","phr.","對……有害","Staying up late is harmful to our health.",""],
+["pros","play a vital role in","phr.","在……中起重要作用","Parents play a vital role in shaping their children's values.","後面接 -ing。"],
+["pros","pose a threat to","phr.","對……構成威脅","Plastic waste poses a serious threat to marine life.",""],
+["pros","double-edged sword","n. phr.","雙刃劍；有利有弊的事物","Technology is a double-edged sword: it brings convenience but also new problems.","用嚟形容科技、社交媒體好貼切。"],
+
+/* ---- 建議與解決方法 ---- */
+["solution","It is high time","phr.","是時候（做某事了）","It is high time we took action to protect our environment.","後面用過去式：It is high time we took..."],
+["solution","measures should be taken","phr.","應採取措施","Effective measures should be taken to reduce air pollution in Hong Kong.","take measures to do sth."],
+["solution","raise public awareness of","phr.","提高公眾對……的意識","The campaign aims to raise public awareness of mental health.",""],
+["solution","tackle","v.","處理；解決（問題）","The government should tackle the problem of youth unemployment.","tackle the problem / issue。"],
+["solution","address","v.","正視；處理（問題）","Schools must address the issue of bullying seriously.","唔係「地址」咁解，係動詞「處理」。"],
+["solution","implement","v.","實施；執行","The new policy will be implemented next September.","implement a policy / plan / scheme。"],
+["solution","impose a ban on","phr.","禁止；實施禁令","The school has imposed a ban on the use of mobile phones in class.",""],
+["solution","encourage ... to","v. phr.","鼓勵……去做","Parents should encourage their children to read more widely.","encourage sb. to do sth."],
+["solution","discourage ... from","v. phr.","勸阻……不要做","Heavy fines may discourage people from littering in public places.","discourage sb. from doing sth."],
+["solution","provide ... with","v. phr.","為……提供","The centre provides the elderly with free meals and medical care.","provide sb. with sth. / provide sth. for sb."],
+["solution","allocate resources to","phr.","分配資源給","More resources should be allocated to special education.",""],
+["solution","in the long run","phr.","從長遠來看","In the long run, investing in education will benefit the whole society.",""],
+["solution","take ... into consideration","phr.","考慮；顧及","When choosing a career, we should take our interests into consideration.",""],
+["solution","feasible","adj.","可行的","It is not feasible to build a new hospital within a year.","a feasible plan / solution。"],
+/* ---- 正式用語 ---- */
+["formal","I am writing to express my concern about","phr.","我寫信是想表達對……的關注","I am writing to express my concern about the noise problem in our neighbourhood.","投訴信、意見信開頭常用。"],
+["formal","draw your attention to","phr.","請你注意；提請關注","I would like to draw your attention to the poor condition of the playground.",""],
+["formal","With regard to","phr.","關於；至於","With regard to your enquiry, I am pleased to provide the following information.","比 about 正式。"],
+["formal","I look forward to hearing from you","phr.","期待你的回覆","Thank you for your attention. I look forward to hearing from you soon.","look forward to 後面接 -ing，唔好寫 hear。"],
+["formal","Please do not hesitate to contact me","phr.","如有需要，請隨時聯絡我","If you need further information, please do not hesitate to contact me.",""],
+["formal","I would be grateful if you could","phr.","如你能夠……，我將不勝感激","I would be grateful if you could look into this matter as soon as possible.","禮貌請求，適合正式書信。"],
+["formal","Yours faithfully / Yours sincerely","phr.","謹上（書信結尾）","Dear Sir or Madam, ... Yours faithfully, Chris Wong","Dear Sir/Madam 用 faithfully；Dear Mr Chan 用 sincerely。"],
+["formal","according to","prep. phr.","根據","According to a recent survey, most teenagers spend over three hours a day on their phones.","後面唔可以加 me：唔好寫 according to me。"],
+["formal","apologise for","v. phr.","為……道歉","We apologise for any inconvenience caused.","英式拼寫 apologise。"],
+["formal","purchase","v.","購買（正式）","Tickets can be purchased online or at the school office.","正式場合代替 buy。"],
+["formal","require","v.","需要；要求（正式）","This job requires patience and good communication skills.","正式場合代替 need。"],
+["formal","ensure","v.","確保","Please ensure that all windows are closed before leaving.","ensure that + 句子。"],
+["formal","currently","adv.","目前；現時","The library is currently undergoing renovation.","正式場合代替 now。"],
+["formal","in order to","phr.","為了；以便","In order to save energy, we should switch off lights when they are not in use.","後面接原形動詞。"],
+
+/* ---- 開頭與結尾 ---- */
+["open","has become a hot topic","phr.","已成為熱門話題","Nowadays, artificial intelligence has become a hot topic in Hong Kong.","議論文開頭引入話題。"],
+["open","a growing concern about","n. phr.","日益關注","In recent years, there has been a growing concern about students' mental health.","there has been a growing concern about..."],
+["open","With the rapid development of","phr.","隨著……的迅速發展","With the rapid development of technology, our lives have become much more convenient.",""],
+["open","This essay will discuss","phr.","本文將討論","This essay will discuss the causes of the problem and suggest some solutions.","交代文章結構，考官鍾意。"],
+["open","To begin with","phr.","首先","To begin with, travelling broadens our horizons and enriches our lives.",""],
+["open","Last but not least","phr.","最後但同樣重要的是","Last but not least, we should never underestimate the power of kindness.",""],
+["open","In conclusion","phr.","總括而言","In conclusion, I believe that the advantages of the plan outweigh its disadvantages.",""],
+["open","To sum up","phr.","總結來說","To sum up, both the government and citizens have a role to play.",""],
+["open","All in all","phr.","總的來說","All in all, it was an unforgettable experience that I will treasure forever.","較適合記敘文結尾。"],
+["open","In short","phr.","簡而言之","In short, success depends on hard work rather than luck.",""],
+["open","It is hoped that","phr.","希望……","It is hoped that the new measures will improve the situation.","建議書、報告結尾常用。"],
+["open","Only by ... can we ...","phr.","只有透過……，我們才能……","Only by working together can we build a better future for Hong Kong.","倒裝句，can 放主語前面，係加分句式。"],
+["open","The sooner ..., the better","phr.","越早……越好","The sooner we act, the better our environment will be.","the + 比較級, the + 比較級。"],
+["open","for the sake of","phr.","為了……的緣故","For the sake of our health, we should exercise regularly.",""],
+
+/* ---- 數據與趨勢 ---- */
+["data","increase dramatically","v. phr.","大幅上升","The number of tourists has increased dramatically in the past decade.","dramatically = 大幅地；亦可 sharp increase。"],
+["data","decrease steadily","v. phr.","穩步下降","The birth rate in Hong Kong has decreased steadily over the years.","steadily = 穩定地、持續地。"],
+["data","remain stable","v. phr.","保持穩定","Prices remained stable despite the economic downturn.",""],
+["data","reach a peak","v. phr.","達到高峰","The temperature reached a peak of 36 degrees in July.",""],
+["data","account for","v. phr.","佔（比例）","Girls account for 55% of the students in our school.","講百分比必用。"],
+["data","the majority of","phr.","大多數","The majority of respondents supported the proposal.","後面接複數名詞，動詞用複數。"],
+["data","a minority of","phr.","少數","Only a minority of students cycle to school.",""],
+["data","approximately","adv.","大約；約","Approximately 200 students took part in the charity run.","正式代替 about；同義詞 roughly。"],
+["data","respectively","adv.","分別；各自","The figures for 2023 and 2024 were 30% and 45% respectively.","放句尾，順序要同前面對應。"],
+["data","a significant proportion of","phr.","相當大比例的","A significant proportion of teenagers admit that they feel stressed.","proportion = 比例。"],
+["data","compared to last year","phr.","與去年相比","Sales rose by 10% compared to last year.","rise by 10% = 上升一成。"],
+["data","figure","n.","數字；數據","The latest figures show a sharp rise in unemployment.","the figures show that..."],
+["data","trend","n.","趨勢","There is a growing trend for young people to start their own businesses.","a growing / upward / downward trend。"],
+["data","survey","n. / v.","調查","A survey conducted by our school found that most students enjoy reading.","conduct a survey = 進行調查。"],
+
+/* ---- 進階替換字 ---- */
+["upgrade","essential","adj.","至關重要的（代替 very important）","It is essential for students to develop good study habits.","be essential for / to。"],
+["upgrade","crucial","adj.","關鍵的；決定性的（代替 very important）","The next few years will be crucial for the development of the city.",""],
+["upgrade","numerous","adj.","眾多的（代替 many）","Numerous studies have shown the benefits of regular exercise.","後面接可數複數名詞。"],
+["upgrade","a wide range of","phr.","各式各樣的（代替 many kinds of）","The school offers a wide range of extra-curricular activities.",""],
+["upgrade","obtain","v.","獲得；取得（代替 get）","Students can obtain useful information from the school library.",""],
+["upgrade","demonstrate","v.","展示；證明（代替 show）","The experiment demonstrates how plants absorb water.",""],
+["upgrade","significant","adj.","顯著的；重要的（代替 big / important）","There has been a significant improvement in air quality.","a significant difference / increase。"],
+["upgrade","challenging","adj.","具挑戰性的（代替 difficult）","Learning a new language is challenging but rewarding.","帶正面色彩，唔似 difficult 咁負面。"],
+["upgrade","delighted","adj.","非常高興（代替 very happy）","We were delighted to hear that our team had won the championship.","be delighted to do sth."],
+["upgrade","exhausted","adj.","筋疲力盡（代替 very tired）","After the long hike, we were completely exhausted.",""],
+["upgrade","fascinating","adj.","極吸引人的（代替 very interesting）","The documentary about ocean life was absolutely fascinating.","形容事物用 -ing，形容人感受用 -ed。"],
+["upgrade","dreadful","adj.","糟糕透頂的（代替 very bad）","The weather was dreadful, so the picnic had to be cancelled.",""],
+["upgrade","considerable","adj.","相當大的（代替 very big）","The project requires a considerable amount of money and time.","a considerable amount of + 不可數名詞。"],
+["upgrade","inevitable","adj.","不可避免的","Change is inevitable, so we should learn to adapt to it.",""],
+
+/* ---- 描寫與形容 ---- */
+["describe","determined","adj.","有決心的；堅定的","She was determined to finish the marathon despite the pain.","be determined to do sth."],
+["describe","generous","adj.","慷慨的；大方的","The generous donor gave a large sum of money to the charity.",""],
+["describe","reliable","adj.","可靠的；可信賴的","He is a reliable friend who always keeps his promises.",""],
+["describe","anxious","adj.","焦慮的；擔心的","Many students feel anxious before public examinations.","be anxious about sth."],
+["describe","embarrassed","adj.","尷尬的；不好意思的","I felt embarrassed when I forgot my lines on stage.","embarrassed 形容人，embarrassing 形容事。"],
+["describe","breathtaking","adj.","令人驚嘆的（景色）","The view from the Peak at night is simply breathtaking.",""],
+["describe","bustling","adj.","熙來攘往的；繁忙的","Mong Kok is a bustling district full of shops and restaurants.","形容街道、城市。"],
+["describe","peaceful","adj.","寧靜的；平靜的","We spent a peaceful afternoon by the lake.",""],
+["describe","vivid","adj.","生動的；鮮明的","Grandma gave a vivid description of her childhood in the village.","a vivid description / memory / imagination。"],
+["describe","unforgettable","adj.","難忘的","The school trip to Japan was an unforgettable experience.",""],
+["describe","grateful","adj.","感激的","I am grateful to my teachers for their guidance and support.","be grateful to sb. for sth."],
+["describe","disappointed","adj.","失望的","He was disappointed with his examination results.","be disappointed with / at / in。"],
+["describe","confident","adj.","有信心的","With enough practice, you will become more confident in speaking English.","be confident in / about。"],
+["describe","atmosphere","n.","氣氛；氛圍","There was a warm and friendly atmosphere at the party.","a festive / relaxed / tense atmosphere。"]
+];
+
+var state = { cat:"all", q:"", favOnly:false };
+var favs = {};   /* 星號只喺今次瀏覽有效 */
+
+var $ = function(id){ return document.getElementById(id); };
+
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function hl(text, q){
+  var safe = esc(text);
+  if(!q) return safe;
+  var idx = text.toLowerCase().indexOf(q.toLowerCase());
+  if(idx < 0) return safe;
+  return esc(text.slice(0,idx)) + "<mark>" + esc(text.slice(idx, idx+q.length)) + "</mark>" + esc(text.slice(idx+q.length));
+}
+
+function buildCats(){
+  var html = "";
+  var allBtn = '<button class="catbtn" data-cat="all" aria-pressed="true"><span class="dot" style="background:var(--ink)"></span>全部<span class="n">' + DATA.length + '</span></button>';
+  html += allBtn;
+  CATS.forEach(function(c){
+    var n = DATA.filter(function(d){ return d[0]===c[0]; }).length;
+    html += '<button class="catbtn" data-cat="' + c[0] + '" aria-pressed="false">' +
+      '<span class="dot" style="background:' + c[3] + '"></span>' + c[1] +
+      '<span class="n">' + n + '</span></button>';
+  });
+  $("cats").innerHTML = html;
+  Array.prototype.forEach.call($("cats").children, function(btn){
+    btn.addEventListener("click", function(){
+      state.cat = btn.getAttribute("data-cat");
+      Array.prototype.forEach.call($("cats").children, function(b){
+        b.setAttribute("aria-pressed", b===btn ? "true" : "false");
+      });
+      render();
+    });
+  });
+}
+
+function filtered(){
+  var q = state.q.trim().toLowerCase();
+  return DATA.filter(function(d, i){
+    if(state.cat !== "all" && d[0] !== state.cat) return false;
+    if(state.favOnly && !favs[i]) return false;
+    if(!q) return true;
+    var hay = (d[1] + " " + d[3] + " " + d[4] + " " + (d[5]||"") + " " + CATMAP[d[0]].name).toLowerCase();
+    return q.split(/\s+/).every(function(part){ return hay.indexOf(part) >= 0; });
+  }).map(function(d){ return { d:d, i:DATA.indexOf(d) }; });
+}
+
+function cardHTML(item, q){
+  var d = item.d, i = item.i;
+  var star = favs[i] ? "★" : "☆";
+  var note = d[5] ? '<div class="note"><b>用法：</b>' + hl(d[5], q) + '</div>' : "";
+  return '<article class="card" id="card-' + i + '">' +
+    '<div class="card-top"><h3 class="word">' + hl(d[1], q) + '</h3>' +
+    '<span class="pos">' + esc(d[2]) + '</span>' +
+    '<button class="star" data-star="' + i + '" aria-pressed="' + (favs[i]?"true":"false") +
+      '" aria-label="星號收藏 ' + esc(d[1]) + '">' + star + '</button></div>' +
+    '<div class="zh" title="撳一下顯示／遮住">' + hl(d[3], q) + '</div>' +
+    '<div class="ex">' + hl(d[4], q) + '</div>' + note +
+    '<div class="card-foot"><button class="copy" data-copy="' + i + '">複製詞彙</button></div>' +
+    '</article>';
+}
+
+function render(){
+  var q = state.q.trim();
+  var items = filtered();
+  var html = "";
+  CATS.forEach(function(c){
+    var group = items.filter(function(it){ return it.d[0] === c[0]; });
+    if(!group.length) return;
+    html += '<section class="group"><div class="group-head">' +
+      '<span class="dot" style="background:' + c[3] + '"></span>' +
+      '<h2>' + c[1] + '</h2><span class="en">' + c[2] + '</span>' +
+      '<span class="n">' + group.length + ' 個</span></div><div class="grid">' +
+      group.map(function(it){ return cardHTML(it, q); }).join("") +
+      '</div></section>';
+  });
+  $("results").innerHTML = html;
+  $("count").innerHTML = "顯示 <b>" + items.length + "</b> / " + DATA.length + " 個詞彙";
+  var empty = items.length === 0;
+  $("empty").className = "empty" + (empty ? " show" : "");
+  if(empty){
+    $("emptyText").textContent = state.favOnly && !Object.keys(favs).length
+      ? "你仲未加任何星號。撳卡片右上角嘅 ☆，就可以收藏想背嘅字。"
+      : "搵唔到符合嘅詞彙，試下換個關鍵字，或者清除篩選。";
+  }
+  bindCards();
+}
+
+function bindCards(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-star]"), function(btn){
+    btn.addEventListener("click", function(){
+      var i = btn.getAttribute("data-star");
+      if(favs[i]) delete favs[i]; else favs[i] = true;
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
+    btn.addEventListener("click", function(){
+      var word = DATA[btn.getAttribute("data-copy")][1];
+      var done = function(){
+        btn.textContent = "已複製 ✓";
+        setTimeout(function(){ btn.textContent = "複製詞彙"; }, 1400);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(word).then(done, done);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = word; document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch(e){}
+        document.body.removeChild(ta); done();
+      }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".zh"), function(el){
+    el.addEventListener("click", function(){
+      if(document.body.classList.contains("hide-zh")) el.classList.toggle("revealed");
+    });
+  });
+}
+
+/* ---- controls ---- */
+$("q").addEventListener("input", function(){
+  state.q = this.value;
+  $("clearQ").className = this.value ? "show" : "";
+  render();
+});
+$("clearQ").addEventListener("click", function(){
+  $("q").value = ""; state.q = ""; this.className = ""; render(); $("q").focus();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "/" && document.activeElement !== $("q")){ e.preventDefault(); $("q").focus(); }
+  if(e.key === "Escape" && document.activeElement === $("q")){ $("clearQ").click(); }
+});
+$("hideZh").addEventListener("click", function(){
+  var on = document.body.classList.toggle("hide-zh");
+  this.setAttribute("aria-pressed", on ? "true" : "false");
+  if(!on) Array.prototype.forEach.call(document.querySelectorAll(".zh.revealed"),
+    function(el){ el.classList.remove("revealed"); });
+});
+$("favOnly").addEventListener("click", function(){
+  state.favOnly = !state.favOnly;
+  this.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+  render();
+});
+$("randomBtn").addEventListener("click", function(){
+  var items = filtered();
+  if(!items.length) return;
+  var pick = items[Math.floor(Math.random() * items.length)];
+  var el = $("card-" + pick.i);
+  if(!el) return;
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+  el.classList.add("flash");
+  setTimeout(function(){ el.classList.remove("flash"); }, 2200);
+});
+$("resetBtn").addEventListener("click", function(){
+  state.q = ""; state.favOnly = false; state.cat = "all";
+  $("q").value = ""; $("clearQ").className = "";
+  $("favOnly").setAttribute("aria-pressed","false");
+  Array.prototype.forEach.call($("cats").children, function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-cat")==="all" ? "true" : "false");
+  });
+  render();
+});
+
+$("stats").innerHTML =
+  '<span class="stat"><b>' + DATA.length + '</b> 個詞彙</span>' +
+  '<span class="stat"><b>' + CATS.length + '</b> 個分類</span>' +
+  '<span class="stat">每個都有<b>中文解釋＋例句</b></span>';
+
+buildCats();
+render();
+</script>
+</body>
+</html>
