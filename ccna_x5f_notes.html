@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCNA 白話筆記</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif; background:#f4f8fb; color:#243447; line-height:1.6; font-size:18px; }
+  header { background:#dff0fb; padding:28px 18px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:32px; color:#155e8a; }
+  header p { margin:0; color:#4a6b82; }
+  main { max-width:900px; margin:0 auto; padding:16px 12px 40px; }
+  section { background:#ffffff; border:2px solid #d7e9f5; border-radius:18px; padding:18px 14px; margin:16px 0; }
+  h2 { margin:0 0 14px; font-size:24px; color:#155e8a; }
+  .wrap { overflow-x:visible; }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; }
+  th { background:#e8f4fc; color:#155e8a; text-align:left; padding:8px 6px; border:1px solid #d7e9f5; font-size:15px; word-break:break-word; }
+  td { padding:8px 6px; border:1px solid #e2eef6; vertical-align:top; font-size:15px; word-break:break-word; overflow-wrap:anywhere; }
+  tr:nth-child(even) td { background:#f7fbfe; }
+  code { background:#fff3d6; padding:2px 4px; border-radius:6px; font-size:13px; word-break:break-all; overflow-wrap:anywhere; }
+  .tip { background:#fff8e6; border-left:6px solid #f2c14e; padding:12px 14px; border-radius:10px; margin-top:14px; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:14px 10px 0; }
+  nav a { background:#ffffff; color:#155e8a; text-decoration:none; padding:8px 14px; border-radius:999px; border:2px solid #bcdcf2; font-size:16px; }
+  footer { text-align:center; color:#7a93a6; padding:10px 16px 30px; font-size:15px; }
+  @media (max-width:600px){ body{font-size:16px} h1{font-size:28px} section{padding:14px 8px} main{padding:12px 8px 32px} th,td{font-size:14px; padding:7px 5px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>CCNA 白話筆記</h1>
+  <p>唔用術語嚇人，一句講明係咩</p>
+</header>
+<nav>
+  <a href="#basic">最基本</a><a href="#ip">IP 同 Subnet</a><a href="#ospf">OSPF</a>
+  <a href="#vlan">VLAN</a><a href="#send">點樣送</a><a href="#other">其他名詞</a>
+  <a href="#osi">OSI</a><a href="#ipv6">IPv6</a>
+</nav>
+<main>
+
+<section id="basic"><h2>1. 最基本</h2><div class="wrap"><table>
+<tr><th>名</th><th>白話意思</th><th>記住一句</th></tr>
+<tr><td><b>Network</b></td><td>裝置連埋一齊傳資料</td><td>裝置之間嘅通道</td></tr>
+<tr><td><b>LAN</b></td><td>屋企 / 公司入面嘅網絡</td><td>細範圍</td></tr>
+<tr><td><b>WAN / Internet</b></td><td>連住全世界嘅網絡</td><td>大範圍</td></tr>
+<tr><td><b>Switch</b></td><td>同一間房入面派信</td><td>睇 MAC，第 2 層</td></tr>
+<tr><td><b>Router</b></td><td>去另一條街 / 出街</td><td>睇 IP，第 3 層</td></tr>
+</table></div></section>
+
+<section id="ip"><h2>2. IP 同 Subnet</h2><div class="wrap"><table>
+<tr><th>名</th><th>白話意思</th><th>例子</th></tr>
+<tr><td><b>IP Address</b></td><td>住邊，可以變</td><td><code>192.168.1.10</code></td></tr>
+<tr><td><b>MAC Address</b></td><td>身份證，跟機唔變</td><td><code>AA:BB:CC:DD:EE:FF</code></td></tr>
+<tr><td><b>Subnet Mask</b></td><td>分邊 part 係街名，邊 part 係門牌</td><td><code>255.255.255.0</code></td></tr>
+<tr><td><b>Wildcard Mask</b></td><td>OSPF / ACL 用，倒轉寫</td><td><code>0.0.0.255</code></td></tr>
+<tr><td><b>Private IP</b></td><td>屋企入面用嘅假名</td><td><code>10</code>、<code>172.16-31</code>、<code>192.168</code></td></tr>
+<tr><td><b>Public IP</b></td><td>出街用嘅真地址</td><td><code>8.8.8.8</code></td></tr>
+<tr><td><b>Default Gateway</b></td><td>屋企大門，通常係 Router</td><td><code>192.168.1.1</code></td></tr>
+<tr><td><b>DNS Server</b></td><td>電話簿，將名變 IP</td><td><code>8.8.8.8</code>，Port 53</td></tr>
+</table></div>
+<h2 style="margin-top:22px">Subnet 大細</h2><div class="wrap"><table>
+<tr><th>寫法</th><th>總數</th><th>用到</th><th>Mask</th></tr>
+<tr><td><code>/8</code></td><td>1,600 萬</td><td>減 2</td><td><code>255.0.0.0</code></td></tr>
+<tr><td><code>/16</code></td><td>65,536</td><td>65,534</td><td><code>255.255.0.0</code></td></tr>
+<tr><td><code>/23</code></td><td>512</td><td>510</td><td><code>255.255.254.0</code></td></tr>
+<tr><td><code>/24</code></td><td>256</td><td>254</td><td><code>255.255.255.0</code></td></tr>
+<tr><td><code>/25</code></td><td>128</td><td>126</td><td><code>255.255.255.128</code></td></tr>
+<tr><td><code>/26</code></td><td>64</td><td>62</td><td><code>255.255.255.192</code></td></tr>
+<tr><td><code>/27</code></td><td>32</td><td>30</td><td><code>255.255.255.224</code></td></tr>
+</table></div>
+<div class="tip"><b>記住：</b>數字愈細街愈大，數字愈大街愈細，頭尾 2 個唔用得。頭係街名，尾係 Broadcast，中間先俾電腦用。</div>
+</section>
+
+<section id="ospf"><h2>3. OSPF 同 Routing</h2><div class="wrap"><table>
+<tr><th>名</th><th>白話意思</th></tr>
+<tr><td><b>OSPF</b></td><td>Router 開會，互相通報自己識去邊</td></tr>
+<tr><td><code>network ... area 0</code></td><td>揀邊個 interface 參加開會，唔係加 route</td></tr>
+<tr><td><code>network x.x.x.x 0.0.0.0</code></td><td>淨係揀嗰一個 interface</td></tr>
+<tr><td><code>network 0.0.0.0 255.255.255.255</code></td><td>全部 interface 都參加，懶人寫法</td></tr>
+<tr><td><b>Routing Table</b></td><td>Router 本地圖簿，去邊度交俾邊個</td></tr>
+<tr><td><b>C / S / O</b></td><td>自己條街 / 人手打 Static / OSPF 學返嚟</td></tr>
+<tr><td><b>Static Route</b></td><td>人手寫路牌：去邊度、包幾大、交俾邊個</td></tr>
+<tr><td><b>Default Route</b></td><td><code>0.0.0.0/0</code>，搵唔到就交俾大門口</td></tr>
+</table></div>
+<div class="tip"><b>Subnet vs OSPF：</b>Subnet 答「我住邊」，OSPF 答「我要唔要話俾人知我住邊」。見到 <code>area</code> 就一定係 OSPF。</div>
+</section>
+
+<section id="vlan"><h2>4. VLAN</h2><div class="wrap"><table>
+<tr><th>名</th><th>白話意思</th></tr>
+<tr><td><b>VLAN</b></td><td>Switch 入面間房</td></tr>
+<tr><td><b>界 VLAN</b></td><td>整房，再將電腦分入房</td></tr>
+<tr><td><b>Access</b></td><td>一個 port 一間房，俾電腦用</td></tr>
+<tr><td><b>Trunk</b></td><td>兩隻 Switch 之間，載多間房</td></tr>
+<tr><td><b>Inter-VLAN Routing</b></td><td>唔同房傾偈，要經 Router</td></tr>
+</table></div></section>
+
+<section id="send"><h2>5. 點樣送資料</h2><div class="wrap"><table>
+<tr><th>名</th><th>白話意思</th><th>例子</th></tr>
+<tr><td><b>Unicast</b></td><td>俾一個人</td><td>開 YouTube，一人一份</td></tr>
+<tr><td><b>Broadcast</b></td><td>俾所有人，個個要睇</td><td>DHCP 大嗌，<code>255.255.255.255</code></td></tr>
+<tr><td><b>Multicast</b></td><td>俾一班舉手嘅人</td><td>直播，Server 傳 1 份</td></tr>
+<tr><td><b>Flooding</b></td><td>Switch 唔知路，全場傳一份</td><td>目的地係一個人，其他人掉咗佢</td></tr>
+<tr><td><b>ARP</b></td><td>用 IP 嗌名，問返 MAC</td><td>邊個係 192.168.1.20？</td></tr>
+<tr><td><b>TCP</b></td><td>保證收到，唔見再送</td><td>開網頁、傳檔案</td></tr>
+<tr><td><b>UDP</b></td><td>送完就算，快</td><td>打電話、直播、DNS</td></tr>
+<tr><td><b>Port Number</b></td><td>大廈入面邊個部門</td><td>HTTPS 443、HTTP 80、DNS 53</td></tr>
+</table></div>
+<div class="tip"><b>分清楚：</b>Unicast / Broadcast / Multicast 係送俾幾多人；TCP / UDP 係點樣送，要唔要保證收到。</div>
+</section>
+
+<section id="other"><h2>6. 其他 CCNA 名詞</h2><div class="wrap"><table>
+<tr><th>名</th><th>白話意思</th></tr>
+<tr><td><b>DHCP</b></td><td>自動派 IP，唔使人手打</td></tr>
+<tr><td><b>NAT</b></td><td>出街改名，屋企多部機共用一個 IP</td></tr>
+<tr><td><b>STP</b></td><td>後備線平時封住，有事先放出嚟，唔好兜圈</td></tr>
+<tr><td><b>Root Bridge</b></td><td>STP 入面做大佬嗰隻 Switch</td></tr>
+<tr><td><b>ACL</b></td><td>看更名單，邊個入得邊個唔入得</td></tr>
+<tr><td><b>ACL 陷阱</b></td><td>由上至下睇，最後自動全部唔俾入，要加 <code>permit any</code></td></tr>
+<tr><td><b>MAC Address Table</b></td><td>Switch 邊講嘢邊記低，邊個喺邊個 port</td></tr>
+<tr><td><b>nslookup</b></td><td>查電話簿，睇個名有咩 IP</td></tr>
+<tr><td><b>ipconfig</b></td><td>睇自己 IP、Gateway、DNS；IPv4 Address 先係自己</td></tr>
+</table></div></section>
+
+<section id="osi"><h2>7. OSI 7層</h2><div class="wrap"><table>
+<tr><th>層</th><th>名</th><th>白話</th><th>睇咩</th></tr>
+<tr><td>7</td><td><b>Application</b></td><td>你想做咩</td><td>HTTP、DNS</td></tr>
+<tr><td>6</td><td><b>Presentation</b></td><td>翻譯、加密</td><td>HTTPS 加密</td></tr>
+<tr><td>5</td><td><b>Session</b></td><td>開一場對話</td><td>開場、收場</td></tr>
+<tr><td>4</td><td><b>Transport</b></td><td>要唔要保證收到</td><td>TCP / UDP、Port、Segment</td></tr>
+<tr><td>3</td><td><b>Network</b></td><td>去邊條街</td><td>IP、Router、Packet</td></tr>
+<tr><td>2</td><td><b>Data Link</b></td><td>同一條街交俾邊個</td><td>MAC、Switch、Frame</td></tr>
+<tr><td>1</td><td><b>Physical</b></td><td>真係用咩傳</td><td>網線、Wi-Fi、光纖</td></tr>
+</table></div></section>
+
+<section id="ipv6"><h2>8. IPv6</h2><div class="wrap"><table>
+<tr><th>名</th><th>白話意思</th></tr>
+<tr><td><b>IPv6</b></td><td>新版地址，八組，有冒號同字母，多到用唔晒</td></tr>
+<tr><td><code>::</code></td><td>中間嗰堆 0 嘅縮寫，只可以用一次</td></tr>
+<tr><td><code>::1</code></td><td>自己</td></tr>
+<tr><td><code>fe80::</code></td><td>同一條街入面用，唔出街</td></tr>
+<tr><td><code>/64</code></td><td>一條普通街嘅大細</td></tr>
+<tr><td><b>冇 Broadcast</b></td><td>改用 Multicast，唔嘈醒全場</td></tr>
+</table></div></section>
+
+</main>
+<footer>CCNA 白話筆記 · 隨時開嚟溫</footer>
+</body>
+</html>
