@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>韓文入門超簡單溝通筆記</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2430;
+      --muted: #5f687a;
+      --primary: #3b6ef6;
+      --primary-light: #eef3ff;
+      --accent: #0f9d7a;
+      --accent-light: #eaf8f4;
+      --warn: #d96b27;
+      --warn-light: #fff3eb;
+      --border: #e3e7f0;
+      --shadow: 0 4px 16px rgba(24, 34, 58, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2d5be3 0%, #4e83ff 100%);
+      color: #fff;
+      padding: 28px 18px 24px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(45, 91, 227, 0.2);
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .toolbar {
+      max-width: 900px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 110, 246, 0.12);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.ctrl-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.ctrl-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    button.ctrl-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tabs {
+      max-width: 900px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 16px auto 48px;
+      padding: 0 16px;
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    section.card.hidden {
+      display: none;
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .badge.green {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .badge.orange {
+      background: var(--warn-light);
+      color: var(--warn);
+    }
+
+    .tip-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .tip-box.green {
+      background: var(--accent-light);
+      border-left-color: var(--accent);
+    }
+
+    .tip-box.orange {
+      background: var(--warn-light);
+      border-left-color: var(--warn);
+    }
+
+    .phrase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .phrase-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fcfdff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .phrase-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .phrase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .ko-text {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #141824;
+    }
+
+    .rom-text {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .zh-text {
+      font-size: 0.95rem;
+      color: #363d4d;
+    }
+
+    .note-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .speak-btn {
+      flex-shrink: 0;
+      border: 1px solid #d5e0fc;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    body.hide-rom .rom-text {
+      display: none;
+    }
+
+    body.hide-zh .zh-text {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    body.hide-zh .zh-text:hover {
+      filter: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f2f5fc;
+      font-weight: 700;
+    }
+
+    .mini-speak {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 2px 5px;
+      vertical-align: middle;
+    }
+
+    .quiz-card {
+      background: #f9fbff;
+      border: 1px solid #dce6fc;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .quiz-q {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--primary);
+    }
+
+    .quiz-opt.correct {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: #0a6e55;
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: #ffeded;
+      border-color: #e05252;
+      color: #a62626;
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🇰🇷 韓文入門超簡單溝通筆記</h1>
+  <p>零文法變形 · 直接套用萬能公式 · 點擊喇叭即時聽發音</p>
+</header>
+
+<div class="toolbar">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="搜尋中文、韓文或拼音（例如：肚餓、所以、커피、못）..." />
+  </div>
+  <div class="btn-group">
+    <button class="ctrl-btn" id="toggleRomBtn">隱藏拼音</button>
+    <button class="ctrl-btn" id="toggleZhBtn">遮住中文（自我測驗）</button>
+  </div>
+</div>
+
+<div class="tabs" id="categoryTabs">
+  <button class="tab-btn active" data-cat="all">全部內容</button>
+  <button class="tab-btn" data-cat="react">1. 單字反應</button>
+  <button class="tab-btn" data-cat="formula">2. 萬能填空</button>
+  <button class="tab-btn" data-cat="travel">3. 食飯買嘢</button>
+  <button class="tab-btn" data-cat="connect">4. 因為/所以/但係</button>
+  <button class="tab-btn" data-cat="life">5. 懶人生活句</button>
+  <button class="tab-btn" data-cat="quiz">小測驗</button>
+</div>
+
+<main id="mainContent">
+
+  <!-- Section 1 -->
+  <section class="card" data-category="react">
+    <div class="sec-header">
+      <h2 class="sec-title">第一步：8 個「單字級」高頻反應</h2>
+      <span class="badge">每次只講一個字</span>
+    </div>
+    <div class="tip-box">
+      唔使砌長句，韓國人日常對話一半時間都係用呢幾個詞接話，先練到衝口而出！
+    </div>
+    <div class="phrase-grid">
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">안녕하세요</div>
+            <div class="rom-text">annyeonghaseyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('안녕하세요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">你好（通用禮貌打招呼）</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">감사합니다</div>
+            <div class="rom-text">gamsahamnida</div>
+          </div>
+          <button class="speak-btn" onclick="speak('감사합니다')">🔊 讀</button>
+        </div>
+        <div class="zh-text">多謝</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">죄송합니다</div>
+            <div class="rom-text">joesonghamnida</div>
+          </div>
+          <button class="speak-btn" onclick="speak('죄송합니다')">🔊 讀</button>
+        </div>
+        <div class="zh-text">對唔住／唔好意思</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">네 / 아니요</div>
+            <div class="rom-text">ne / aniyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('네. 아니요.')">🔊 讀</button>
+        </div>
+        <div class="zh-text">係（好）／ 唔係</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">진짜요?</div>
+            <div class="rom-text">jinjjayo?</div>
+          </div>
+          <button class="speak-btn" onclick="speak('진짜요?')">🔊 讀</button>
+        </div>
+        <div class="zh-text">真係㗎？</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">맞아요</div>
+            <div class="rom-text">majayo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('맞아요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">啱呀／係呀</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">좋아요</div>
+            <div class="rom-text">johayo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('좋아요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">好呀／鍾意</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">괜찮아요</div>
+            <div class="rom-text">gwaenchanayo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('괜찮아요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">唔使喇／冇問題</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">잠시만요</div>
+            <div class="rom-text">jamsimanyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('잠시만요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">等陣先／借過</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">저기요</div>
+            <div class="rom-text">jeogiyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('저기요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">唔該（叫店員／路人）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="card" data-category="formula">
+    <div class="sec-header">
+      <h2 class="sec-title">第二步：3 條萬能填空公式</h2>
+      <span class="badge green">名詞直接塞入去</span>
+    </div>
+    <div class="tip-box green">
+      唔使理文法變化，將想要嘅名詞放喺最前面就搞掂！
+    </div>
+    <div class="phrase-grid">
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">名詞 + 주세요</div>
+            <div class="rom-text">... juseyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('이거 주세요')">🔊 示範</button>
+        </div>
+        <div class="zh-text">唔該畀＿＿我</div>
+        <div class="note-text">例：커피 주세요（咖啡）、물 주세요（水）、이거 주세요（呢個）</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">名詞 + 있어요?</div>
+            <div class="rom-text">... isseoyo?</div>
+          </div>
+          <button class="speak-btn" onclick="speak('화장실 있어요?')">🔊 示範</button>
+        </div>
+        <div class="zh-text">有冇＿＿？</div>
+        <div class="note-text">例：화장실 있어요?（洗手間）、자리 있어요?（位）</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">名詞 + 어디예요?</div>
+            <div class="rom-text">... eodiyeyo?</div>
+          </div>
+          <button class="speak-btn" onclick="speak('지하철역 어디예요?')">🔊 示範</button>
+        </div>
+        <div class="zh-text">＿＿喺邊度？</div>
+        <div class="note-text">例：지하철역 어디예요?（地鐵站）、출구 어디예요?（出口）</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">名詞 + 돼요?</div>
+            <div class="rom-text">... dwaeyo?</div>
+          </div>
+          <button class="speak-btn" onclick="speak('카드 돼요?')">🔊 示範</button>
+        </div>
+        <div class="zh-text">＿＿得唔得／可唔可以？</div>
+        <div class="note-text">例：카드 돼요?（刷卡）、사진 돼요?（影相）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="card" data-category="travel">
+    <div class="sec-header">
+      <h2 class="sec-title">第三步：食飯、買嘢與救命句</h2>
+      <span class="badge">旅行必備</span>
+    </div>
+    <div class="phrase-grid">
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">이거 얼마예요?</div>
+            <div class="rom-text">igeo eolmayeyo?</div>
+          </div>
+          <button class="speak-btn" onclick="speak('이거 얼마예요?')">🔊 讀</button>
+        </div>
+        <div class="zh-text">呢個幾錢？</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">안 맵게 해 주세요</div>
+            <div class="rom-text">an maepge hae juseyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('안 맵게 해 주세요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">唔好辣</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">포장해 주세요</div>
+            <div class="rom-text">pojanghae juseyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('포장해 주세요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">唔該打包／外賣</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">계산해 주세요</div>
+            <div class="rom-text">gyesanhae juseyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('계산해 주세요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">唔該埋單</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">모르겠어요</div>
+            <div class="rom-text">moreugesseoyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('모르겠어요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">我唔知／唔明</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">천천히 말해 주세요</div>
+            <div class="rom-text">cheoncheonhi malhae juseyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('천천히 말해 주세요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">請講慢少少</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4 -->
+  <section class="card" data-category="connect">
+    <div class="sec-header">
+      <h2 class="sec-title">第四步：因為、所以、但係、唔／唔能夠</h2>
+      <span class="badge orange">懶人連接詞神器</span>
+    </div>
+    <div class="tip-box orange">
+      <strong>口語秘訣：</strong>分開兩句短句講，中間直接加連接詞，<strong>完全唔使改動詞詞尾</strong>！韓國人最常用「原因 + 그래서 + 結果」。
+    </div>
+    <div class="phrase-grid">
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">그래서</div>
+            <div class="rom-text">geuraeseo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('그래서')">🔊 讀</button>
+        </div>
+        <div class="zh-text">所以（放喺結果句最前面）</div>
+        <div class="note-text">例：비싸요. 그래서 안 사요.（好貴。所以唔買。）</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">근데 (그런데)</div>
+            <div class="rom-text">geunde (geureonde)</div>
+          </div>
+          <button class="speak-btn" onclick="speak('근데')">🔊 讀</button>
+        </div>
+        <div class="zh-text">但係／不過（代替「雖然……但是」）</div>
+        <div class="note-text">例：비싸요. 근데 맛있어요.（好貴，但係好好食。）</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">왜냐하면 / 왜냐면</div>
+            <div class="rom-text">waenyahamyeon / waenyamyeon</div>
+          </div>
+          <button class="speak-btn" onclick="speak('왜냐면')">🔊 讀</button>
+        </div>
+        <div class="zh-text">因為（放喺原因句最前面）</div>
+        <div class="note-text">口語常縮短成 왜냐면；先講結果後補原因時用。</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">안 + 動詞</div>
+            <div class="rom-text">an ...</div>
+          </div>
+          <button class="speak-btn" onclick="speak('안 자요')">🔊 示範</button>
+        </div>
+        <div class="zh-text">唔做（自己選擇唔做）</div>
+        <div class="note-text">例：안 자요（唔瞓）、밥 안 먹어요（唔食飯）</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">못 + 動詞</div>
+            <div class="rom-text">mot ...</div>
+          </div>
+          <button class="speak-btn" onclick="speak('못 자요')">🔊 示範</button>
+        </div>
+        <div class="zh-text">唔能夠／做唔到（客觀做唔到）</div>
+        <div class="note-text">例：못 자요（瞓唔到）、밥 못 먹어요（食唔到飯）</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">-고 싶어요</div>
+            <div class="rom-text">-go sipeoyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('자고 싶어요')">🔊 示範</button>
+        </div>
+        <div class="zh-text">想……（動詞去 -요 加 -고 싶어요）</div>
+        <div class="note-text">例：자고 싶어요（想瞓）、먹고 싶어요（想食）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5 -->
+  <section class="card" data-category="life">
+    <div class="sec-header">
+      <h2 class="sec-title">第五步：生活三寶對照表（因果 vs 轉折 vs 做唔到）</h2>
+      <span class="badge green">核心單字：肚餓・口渴・好攰</span>
+    </div>
+    <div class="phrase-grid" style="margin-bottom: 14px;">
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">배고파요 / 배불러요</div>
+            <div class="rom-text">baegopayo / baebulleoyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('배고파요. 배불러요.')">🔊 讀</button>
+        </div>
+        <div class="zh-text">肚餓 ／ 好飽</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">목말라요</div>
+            <div class="rom-text">mongmallayo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('목말라요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">口渴</div>
+      </div>
+
+      <div class="phrase-item">
+        <div class="phrase-top">
+          <div>
+            <div class="ko-text">피곤해요</div>
+            <div class="rom-text">pigonhaeyo</div>
+          </div>
+          <button class="speak-btn" onclick="speak('피곤해요')">🔊 讀</button>
+        </div>
+        <div class="zh-text">好攰</div>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>情況</th>
+            <th>所以（그래서）</th>
+            <th>但係唔做（근데 안）</th>
+            <th>但係做唔到（근데 못）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>好攰・瞓覺</strong></td>
+            <td>
+              <span class="ko-text" style="font-size:0.98rem;">피곤해요. 그래서 자요.</span>
+              <button class="mini-speak" onclick="speak('피곤해요. 그래서 자요.')">🔊</button>
+              <div class="rom-text">pigonhaeyo. geuraeseo jayo.</div>
+              <div class="zh-text">好攰，所以瞓覺。</div>
+            </td>
+            <td>
+              <span class="ko-text" style="font-size:0.98rem;">피곤해요. 근데 안 자요.</span>
+              <button class="mini-speak" onclick="speak('피곤해요. 근데 안 자요.')">🔊</button>
+              <div class="rom-text">pigonhaeyo. geunde an jayo.</div>
+              <div class="zh-text">好攰，但係唔瞓。</div>
+            </td>
+            <td>
+              <span class="ko-text" style="font-size:0.98rem;">피곤해요. 근데 못 자요.</span>
+              <button class="mini-speak" onclick="speak('피곤해요. 근데 못 자요.')">🔊</button>
+              <div class="rom-text">pigonhaeyo. geunde mot jayo.</div>
+              <div class="zh-text">好攰，但係瞓唔到。</div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>肚餓・食飯</strong></td>
+            <td>
+              <span class="ko-text" style="font-size:0.98rem;">배고파요. 그래서 밥 먹어요.</span>
+              <button class="mini-speak" onclick="speak('배고파요. 그래서 밥 먹어요.')">🔊</button>
+              <div class="rom-text">baegopayo. geuraeseo bap meogeoyo.</div>
+              <div class="zh-text">肚餓，所以食飯。</div>
+            </td>
+            <td>
+              <span class="ko-text" style="font-size:0.98rem;">배고파요. 근데 밥 안 먹어요.</span>
+              <button class="mini-speak" onclick="speak('배고파요. 근데 밥 안 먹어요.')">🔊</button>
+              <div class="rom-text">baegopayo. geunde bap an meogeoyo.</div>
+              <div class="zh-text">肚餓，但係唔食飯。</div>
+            </td>
+            <td>
+              <span class="ko-text" style="font-size:0.98rem;">배고파요. 근데 밥 못 먹어요.</span>
+              <button class="mini-speak" onclick="speak('배고파요. 근데 밥 못 먹어요.')">🔊</button>
+              <div class="rom-text">baegopayo. geunde bap mot meogeoyo.</div>
+              <div class="zh-text">肚餓，但係食唔到飯。</div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>口渴・飲水</strong></td>
+            <td>
+              <span class="ko-text" style="font-size:0.98rem;">목말라요. 그래서 물 마셔요.</span>
+              <button class="mini-speak" onclick="speak('목말라요. 그래서 물 마셔요.')">🔊</button>
+              <div class="rom-text">mongmallayo. geuraeseo mul masyeoyo.</div>
+              <div class="zh-text">口渴，所以飲水。</div>
+            </td>
+            <td>
+              <span class="ko-text" style="font-size:0.98rem;">목말라요. 근데 물 안 마셔요.</span>
+              <button class="mini-speak" onclick="speak('목말라요. 근데 물 안 마셔요.')">🔊</button>
+              <div class="rom-text">mongmallayo. geunde mul an masyeoyo.</div>
+              <div class="zh-text">口渴，但係唔飲水。</div>
+            </td>
+            <td>
+              <span class="ko-text" style="font-size:0.98rem;">목말라요. 근데 물 못 마셔요.</span>
+              <button class="mini-speak" onclick="speak('목말라요. 근데 물 못 마셔요.')">🔊</button>
+              <div class="rom-text">mongmallayo. geunde mul mot masyeoyo.</div>
+              <div class="zh-text">口渴，但係飲唔到水。</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 6: Mini Quiz -->
+  <section class="card" data-category="quiz">
+    <div class="sec-header">
+      <h2 class="sec-title">互動小測驗（即時測試記憶）</h2>
+      <span class="badge">點擊選項作答</span>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+
+  <div class="empty-msg" id="emptyMsg">搵唔到相符嘅句子，試下轉個關鍵字～</div>
+
+</main>
+
+<footer>
+  每日練 3 句、大聲讀出聲就夠 · 支援瀏覽器韓文語音朗讀（ko-KR）
+</footer>
+
+<script>
+  function speak(text) {
+    if (!('speechSynthesis' in window)) {
+      alert('你嘅瀏覽器暫時唔支援語音朗讀功能。');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ko-KR';
+    utter.rate = 0.85;
+    window.speechSynthesis.speak(utter);
+  }
+
+  // Toggle Romanization
+  const toggleRomBtn = document.getElementById('toggleRomBtn');
+  toggleRomBtn.addEventListener('click', () => {
+    document.body.classList.toggle('hide-rom');
+    toggleRomBtn.classList.toggle('active');
+    toggleRomBtn.textContent = document.body.classList.contains('hide-rom') ? '顯示拼音' : '隱藏拼音';
+  });
+
+  // Toggle Chinese (Self-Test mode)
+  const toggleZhBtn = document.getElementById('toggleZhBtn');
+  toggleZhBtn.addEventListener('click', () => {
+    document.body.classList.toggle('hide-zh');
+    toggleZhBtn.classList.toggle('active');
+    toggleZhBtn.textContent = document.body.classList.contains('hide-zh') ? '顯示中文' : '遮住中文（自我測驗）';
+  });
+
+  // Category Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const cards = document.querySelectorAll('section.card');
+  let activeCat = 'all';
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      filterContent();
+    });
+  });
+
+  // Search Filter
+  const searchInput = document.getElementById('searchInput');
+  const emptyMsg = document.getElementById('emptyMsg');
+  searchInput.addEventListener('input', filterContent);
+
+  function filterContent() {
+    const q = searchInput.value.trim().toLowerCase();
+    let visibleCards = 0;
+
+    cards.forEach(card => {
+      const catMatch = (activeCat === 'all' || card.dataset.category === activeCat);
+      if (!catMatch) {
+        card.classList.add('hidden');
+        return;
+      }
+
+      if (!q) {
+        card.classList.remove('hidden');
+        card.querySelectorAll('.phrase-item, tbody tr').forEach(el => el.style.display = '');
+        visibleCards++;
+        return;
+      }
+
+      let hasMatch = false;
+      const items = card.querySelectorAll('.phrase-item');
+      const rows = card.querySelectorAll('tbody tr');
+
+      if (items.length > 0 || rows.length > 0) {
+        items.forEach(item => {
+          if (item.textContent.toLowerCase().includes(q)) {
+            item.style.display = '';
+            hasMatch = true;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+        rows.forEach(row => {
+          if (row.textContent.toLowerCase().includes(q)) {
+            row.style.display = '';
+            hasMatch = true;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      } else {
+        hasMatch = card.textContent.toLowerCase().includes(q);
+      }
+
+      if (hasMatch) {
+        card.classList.remove('hidden');
+        visibleCards++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    emptyMsg.style.display = visibleCards === 0 ? 'block' : 'none';
+  }
+
+  // Interactive Quiz Data
+  const quizData = [
+    {
+      q: "1. 「好攰，所以瞓覺」應該點講？",
+      opts: [
+        "피곤해요. 그래서 자요.",
+        "피곤해요. 근데 자요.",
+        "배고파요. 그래서 자요."
+      ],
+      ans: 0,
+      exp: "啱晒！피곤해요（好攰）+ 그래서（所以）+ 자요（瞓覺）。"
+    },
+    {
+      q: "2. 失眠「想瞓，但係瞓唔到」，應該用 안 定 못？",
+      opts: [
+        "자고 싶어요. 근데 안 자요.",
+        "자고 싶어요. 근데 못 자요.",
+        "자고 싶어요. 그래서 못 자요."
+      ],
+      ans: 1,
+      exp: "正確！客觀做唔到（瞓唔到）要用 못 자요。"
+    },
+    {
+      q: "3. 想問店員「刷卡得唔得？」，最簡單萬能句係？",
+      opts: [
+        "카드 주세요.",
+        "카드 어디예요?",
+        "카드 돼요?"
+      ],
+      ans: 2,
+      exp: "無錯！「名詞 + 돼요?」就係「＿＿得唔得／可唔可以？」"
+    },
+    {
+      q: "4. 「肚餓，但係唔食飯（減肥自己唔食）」係邊句？",
+      opts: [
+        "배고파요. 근데 밥 안 먹어요.",
+        "배고파요. 근데 밥 못 먹어요.",
+        "목말라요. 근데 물 안 마셔요."
+      ],
+      ans: 0,
+      exp: "答啱！「안」放喺動詞前面（밥 안 먹어요），代表自己選擇唔做。"
+    }
+  ];
+
+  const quizContainer = document.getElementById('quizContainer');
+  quizData.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    div.innerHTML = `
+      <div class="quiz-q">${item.q}</div>
+      <div class="quiz-opts">
+        ${item.opts.map((o, i) => `<button class="quiz-opt" data-idx="${i}">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb-${idx}"></div>
+    `;
+    quizContainer.appendChild(div);
+
+    const optBtns = div.querySelectorAll('.quiz-opt');
+    const fb = div.querySelector(`#fb-${idx}`);
+    optBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = Number(btn.dataset.idx);
+        optBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+        if (chosen === item.ans) {
+          btn.classList.add('correct');
+          fb.style.color = '#0a6e55';
+          fb.textContent = '✅ ' + item.exp;
+          speak(item.opts[chosen]);
+        } else {
+          btn.classList.add('wrong');
+          fb.style.color = '#a62626';
+          fb.textContent = '❌ 再試下！提示：留意因果/轉折同 안/못 嘅分別。';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
