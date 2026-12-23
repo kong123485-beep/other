@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MacBook 基本操作速查指南</title>
+  <style>
+    :root {
+      --bg-color: #f5f5f7;
+      --card-bg: #ffffff;
+      --text-main: #1d1d1f;
+      --text-sub: #515154;
+      --accent: #0071e3;
+      --kbd-bg: #f0f0f3;
+      --kbd-border: #d2d2d7;
+      --border-line: #e5e5ea;
+      --shadow: rgba(0, 0, 0, 0.05);
+    }
+
+    body.dark {
+      --bg-color: #161618;
+      --card-bg: #242426;
+      --text-main: #f5f5f7;
+      --text-sub: #a1a1a6;
+      --accent: #2997ff;
+      --kbd-bg: #323236;
+      --kbd-border: #48484d;
+      --border-line: #38383c;
+      --shadow: rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 40px 20px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--text-sub);
+      font-size: 1.05rem;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 380px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--kbd-border);
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .theme-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--kbd-border);
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.97);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: transform 0.2s ease, background-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      color: var(--text-sub);
+    }
+
+    li.hidden {
+      display: none;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    kbd {
+      display: inline-block;
+      background-color: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: -apple-system, BlinkMacSystemFont, monospace;
+      font-size: 0.85em;
+      color: var(--text-main);
+      margin: 0 2px;
+    }
+
+    .dot-demo {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background-color: #86868b;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin: 0 4px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-sub);
+      padding: 40px 0;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: #86868b;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>MacBook 基本操作速查指南</h1>
+      <p>觸控板手勢、必學快捷鍵與 macOS 系統核心概念一覽</p>
+    </header>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="search-box" placeholder="搜尋操作或快捷鍵（例如：截圖、輸入法、右鍵）...">
+      <button type="button" id="themeToggle" class="theme-btn">切換深色模式</button>
+    </div>
+
+    <div id="emptyMsg" class="empty-msg">找不到符合的操作項目，請嘗試其他關鍵字。</div>
+
+    <div class="grid" id="cardGrid">
+      <section class="card">
+        <h2>👆 觸控板（Trackpad）手勢</h2>
+        <ul>
+          <li><strong>按右鍵：</strong>兩隻手指同時輕點觸控板。</li>
+          <li><strong>捲動頁面：</strong>兩隻手指上下或左右滑動。</li>
+          <li><strong>縮放畫面：</strong>兩隻手指捏合或張開。</li>
+          <li><strong>指揮中心（檢視所有視窗）：</strong>三指或四指向上推。</li>
+          <li><strong>切換桌面 / 全螢幕 App：</strong>三指或四指左右滑動。</li>
+          <li><strong>顯示桌面：</strong>拇指與三隻手指同時向外張開。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>⌨️ 必學常用快捷鍵</h2>
+        <ul>
+          <li><strong>複製 / 貼上：</strong><kbd>⌘ Command</kbd> + <kbd>C</kbd> / <kbd>V</kbd></li>
+          <li><strong>剪下檔案（移動）：</strong>先按 <kbd>⌘</kbd> + <kbd>C</kbd>，再到目標位置按 <kbd>⌘</kbd> + <kbd>⌥ Option</kbd> + <kbd>V</kbd></li>
+          <li><strong>復原上一步：</strong><kbd>⌘ Command</kbd> + <kbd>Z</kbd></li>
+          <li><strong>全選內容：</strong><kbd>⌘ Command</kbd> + <kbd>A</kbd></li>
+          <li><strong>切換應用程式：</strong><kbd>⌘ Command</kbd> + <kbd>Tab</kbd></li>
+          <li><strong>切換同程式視窗：</strong><kbd>⌘ Command</kbd> + <kbd>~</kbd></li>
+          <li><strong>關閉視窗 / 結束程式：</strong><kbd>⌘</kbd> + <kbd>W</kbd>（關視窗） / <kbd>⌘</kbd> + <kbd>Q</kbd>（徹底結束）</li>
+          <li><strong>全局搜尋（Spotlight）：</strong><kbd>⌘ Command</kbd> + <kbd>空白鍵</kbd></li>
+          <li><strong>切換輸入法：</strong><kbd>⌃ Control</kbd> + <kbd>空白鍵</kbd> 或鍵盤左下角 <kbd>🌐 地球鍵</kbd></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>📸 螢幕截圖與錄影</h2>
+        <ul>
+          <li><strong>截取全螢幕：</strong><kbd>⌘</kbd> + <kbd>⇧ Shift</kbd> + <kbd>3</kbd></li>
+          <li><strong>框選局部截圖：</strong><kbd>⌘</kbd> + <kbd>⇧ Shift</kbd> + <kbd>4</kbd></li>
+          <li><strong>截取單一視窗：</strong>按 <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>4</kbd> 後再按 <kbd>空白鍵</kbd> 點選視窗</li>
+          <li><strong>截圖與錄影工具列：</strong><kbd>⌘</kbd> + <kbd>⇧ Shift</kbd> + <kbd>5</kbd></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>💻 系統介面與檔案管理</h2>
+        <ul>
+          <li><strong>Dock 圖示旁的小白點 <span class="dot-demo"></span>：</strong>代表程式仍在背景執行中，按 <kbd>⌘</kbd> + <kbd>Q</kbd> 才會完全關閉。</li>
+          <li><strong>視窗左上角三色燈：</strong>紅燈關閉當前視窗、黃燈縮小至 Dock、綠燈進入全螢幕模式。</li>
+          <li><strong>Finder（訪達）：</strong>等同於檔案總管，管理所有資料夾、下載項目與外接硬碟。</li>
+          <li><strong>安裝與移除程式：</strong>打開 <kbd>.dmg</kbd> 檔將圖示拖入「應用程式」即完成安裝；移至「垃圾桶」即解除安裝。</li>
+          <li><strong>強制結束當機程式：</strong>按 <kbd>⌘</kbd> + <kbd>⌥ Option</kbd> + <kbd>Esc</kbd> 開啟強制結束視窗。</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>
+      <p>MacBook 實用操作速查表</p>
+    </footer>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.card');
+    const emptyMsg = document.getElementById('emptyMsg');
+    const themeToggle = document.getElementById('themeToggle');
+
+    searchInput.addEventListener('input', function () {
+      const keyword = this.value.trim().toLowerCase();
+      let visibleCards = 0;
+
+      cards.forEach(card => {
+        const items = card.querySelectorAll('li');
+        let hasMatch = false;
+
+        items.forEach(item => {
+          const text = item.textContent.toLowerCase();
+          if (text.includes(keyword)) {
+            item.classList.remove('hidden');
+            hasMatch = true;
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        if (hasMatch) {
+          card.classList.remove('hidden');
+          visibleCards++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      emptyMsg.style.display = visibleCards === 0 ? 'block' : 'none';
+    });
+
+    themeToggle.addEventListener('click', function () {
+      document.body.classList.toggle('dark');
+      this.textContent = document.body.classList.contains('dark') ? '切換淺色模式' : '切換深色模式';
+    });
+  </script>
+</body>
+</html>
