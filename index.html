@@ -1,78 +1,45 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>other · 學習筆記合集</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Noto Sans JP","Noto Sans KR",sans-serif;background:#fffefb;color:#18181b}
-header{position:sticky;top:0;background:rgba(255,254,251,.9);backdrop-filter:blur(12px);border-bottom:1px solid #ede8df}.wrap{max-width:1000px;margin:0 auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:14px}.top a{color:#6b6e76;text-decoration:none}
-.hero{border:1px solid #ede8df;border-radius:24px;background:#fff;padding:28px;margin:20px 0;box-shadow:0 10px 40px rgba(27,25,22,.06)}.hero h1{font-family:Georgia,serif;font-size:64px;line-height:.9;margin:8px 0;letter-spacing:-2px}.hero p{color:#6b6e76;margin:6px 0 0;overflow-wrap:break-word}.badge{display:inline-block;background:#18181b;color:#fff;border-radius:999px;padding:5px 12px;font-size:11px}
-section{margin:28px 0}h2{font-size:22px;margin:0 0 4px}.sub{color:#a1a1aa;font-size:12px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-a.card{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #ede8df;border-radius:16px;background:#fff;padding:16px;text-decoration:none;color:#18181b;box-shadow:0 2px 8px rgba(27,25,22,.04)}a.card b{font-family:monospace;font-size:13px;word-break:break-all}a.card small{display:block;color:#a1a1aa;font-size:11px;margin-top:4px;overflow-wrap:break-word}
-.tag{font-size:10px;background:#eef5fc;color:#5a8ab5;border-radius:999px;padding:3px 8px;white-space:nowrap}.tag.beige{background:#fffbf0;color:#b08c4f}.tag.pink{background:#fff1f3;color:#be5a7a}.tag.green{background:#eef7ee;color:#4a7a4a}.tag.red{background:#fff1f1;color:#b05a5a}.tag.purple{background:#f3f0ff;color:#7a5ab5}.tag.blue{background:#eef5fc;color:#2f6fb5}.go{width:28px;height:28px;flex-shrink:0;border:1px solid #ede8df;border-radius:50%;display:grid;place-items:center}
-input{width:100%;padding:13px 16px;border:1px solid #e4dfd6;border-radius:999px;font-size:15px;outline:none;background:#fff}@media(max-width:600px){.hero h1{font-size:48px}.grid{grid-template-columns:1fr}}
-</style></head><body>
-<header><div class="wrap top"><span><b>kong123485-beep</b> <span style="color:#a1a1aa">/ other</span></span><a href="https://github.com/kong123485-beep/other" target="_blank" rel="noopener">GitHub ↗</a></div></header>
-<main class="wrap"><div class="hero"><span class="badge">STUDY ARCHIVE</span><h1>other</h1>
-<p>日本・韓國・數學・霍金・CCNA・談判・中國四大名著 — 學習筆記合集<br><span style="font-size:14px">Japan · Korea · Maths · Hawking · CCNA · Negotiations · Chinese Classics</span></p>
-<p style="margin-top:16px"><input id="q" placeholder="依檔名搜尋 — 例如：N5、Grammar、Korea、Maths、微積分、radian、Hawking、霍金、黑洞、CCNA、Mac、Vector、四大名著、DSE…" oninput="filter()"></p></div>
-<section><h2>數學 Maths</h2><div class='sub'>Vector · Matrix · 微積分 Calculus · derivative · radian</div><div class='grid'>
-<a class='card' href='./math_x5f_vector_x5f_matrix_x5f_calculus.html'><span><b>math_x5f_vector_x5f_matrix_x5f_calculus.html</b><small>數學一招走天涯 · Vector / Matrix / 微分 / 積分 / Inverse / Chain Rule</small></span><span><span class='tag blue'>NEW · Maths</span> <span class='go'>↗</span></span></a>
-<a class='card' href='./calculus_derivative_car.html'><span><b>calculus_derivative_car.html</b><small>微積分 d兩次架車記法 · 位置 速度 加速度 brake · 圓周 面積 radian degree GRAD Excel pi</small></span><span><span class='tag blue'>NEW · Calculus</span> <span class='go'>↗</span></span></a>
-</div></section>
-<section><h2>物理 · 霍金 Hawking</h2><div class='sub'>時間簡史 · 相對論 · 量子力學 · 黑洞</div><div class='grid'>
-<a class='card' href='./hawking_x5f_brief_x5f_history_x5f_notes.html'><span><b>hawking_x5f_brief_x5f_history_x5f_notes.html</b><small>霍金時間簡史白話筆記 · 牛頓 / 愛因斯坦 / 軌道 / 時間變慢 / 黑洞 / 霍金輻射</small></span><span><span class='tag purple'>NEW · Hawking</span> <span class='go'>↗</span></span></a>
-</div></section>
-<section><h2>網絡 CCNA</h2><div class='sub'>CCNA · DHCP · OSPF · VLAN · ARP / MAC</div><div class='grid'>
-<a class='card' href='./ccna_x5f_notes.html'><span><b>ccna_x5f_notes.html</b><small>CCNA 白話筆記 · DHCP / OSPF / VLAN / Subnet / ARP / DNS / Gateway</small></span><span><span class='tag green'>NEW · CCNA</span> <span class='go'>↗</span></span></a>
-</div></section>
-<section><h2>電腦 · Mac</h2><div class='sub'>MacBook · macOS · 基本操作 · 快捷鍵</div><div class='grid'>
-<a class='card' href='./mac-guide.html'><span><b>mac-guide.html</b><small>MacBook 基本操作速查指南 · Mac guide 快捷鍵 shortcut</small></span><span><span class='tag blue'>NEW · Mac</span> <span class='go'>↗</span></span></a>
-</div></section>
-<section><h2>日本・韓國每日新聞 / 中心</h2><div class='sub'>Japan & Korea · Daily Press / Hub</div><div class='grid'>
-<a class='card' href='./Japan-Korea-Daily-Press.html'><span><b>Japan-Korea-Daily-Press.html</b><small>日本・韓國每日新聞 / Japan-Korea Daily Press</small></span><span><span class='tag '>Daily</span> <span class='go'>↗</span></span></a>
-<a class='card' href='./Korea-Hub.html'><span><b>Korea-Hub.html</b><small>韓國中心 / Korea Hub</small></span><span><span class='tag '>Hub</span> <span class='go'>↗</span></span></a>
-</div></section>
-<section><h2>日語文法・JLPT</h2><div class='sub'>Japanese Grammar · 日本語文法</div><div class='grid'>
-<a class='card' href='./JLPT_x5f_N3_x5f_checklist.html'><span><b>JLPT_x5f_N3_x5f_checklist.html</b><small>N3 溫書清單 · Checklist · 輕量手機版</small></span><span><span class='tag beige'>NEW · N3 Checklist</span> <span class='go'>↗</span></span></a>
-<a class='card' href='./light_x5f_themed_x5f_mobile_x5f_friendly.html'><span><b>light_x5f_themed_x5f_mobile_x5f_friendly.html</b><small>淺色主題 · 手機版模板</small></span><span><span class='tag beige'>NEW · Light Template</span> <span class='go'>↗</span></span></a>
-<a class='card' href='./N5-N4-Grammar-A4.html'><span><b>N5-N4-Grammar-A4.html</b><small>N5–N4 文法 · A4</small></span><span><span class='tag beige'>NEW · N5–N4</span> <span class='go'>↗</span></span></a>
-<a class='card' href='./N3-N2-N1-Grammar-A4.html'><span><b>N3-N2-N1-Grammar-A4.html</b><small>N3–N2–N1 文法 · A4</small></span><span><span class='tag beige'>NEW · N3–N1</span> <span class='go'>↗</span></span></a>
-<a class='card' href='./N4_x5f_video_x5f_all.html'><span><b>N4_x5f_video_x5f_all.html</b><small>N4 影片合集</small></span><span><span class='tag beige'>NEW · N4 Video</span> <span class='go'>↗</span></span></a>
-<a class='card' href='./N4_x5f_speaking_x5f_practice.html'><span><b>N4_x5f_speaking_x5f_practice.html</b><small>N4 口語轉換練習 · 書面語 → 街頭口語</small></span><span><span class='tag beige'>NEW · N4 Speaking</span> <span class='go'>↗</span></span></a>
-<a class='card' href='./N4_Ginza_Street_Interview.html'><span><b>N4_Ginza_Street_Interview.html</b><small>N4 銀座街訪篇</small></span><span><span class='tag beige'>NEW · N4 Ginza</span> <span class='go'>↗</span></span></a>
-<a class='card' href='./japanese_study_notes.html'><span><b>japanese_study_notes.html</b><small>日語學習筆記</small></span><span><span class='tag beige'>NEW · Notes</span> <span class='go'>↗</span></span></a>
-<a class='card' href='./JRE-AO-EO-A4-V2.html'><span><b>JRE-AO-EO-A4-V2.html</b><small>JRE AO / EO · A4 V2</small></span><span><span class='tag beige'>NEW</span> <span class='go'>↗</span></span></a>
-<a class='card' href='./CRE-AT-35-A4-APII-Large-V5.html'><span><b>CRE-AT-35-A4-APII-Large-V5.html</b><small>CRE-AT-35 · A4 APII Large V5</small></span><span><span class='tag beige'>NEW</span> <span class='go'>↗</span></span></a>
-<a class='card' href='./Jrenotes.html'><span><b>Jrenotes.html</b><small>JR 筆記 / Jre Notes</small></span><span><span class='tag pink'>Notes</span> <span class='go'>↗</span></span></a>
-</div></section>
-<section><h2>DSE 英文</h2><div class='sub'>DSE English · 英文作文</div><div class='grid'>
-<a class='card' href='./DSE-English-Essay-Common-Words.html'><span><b>DSE-English-Essay-Common-Words.html</b><small>DSE 英文作文常用字</small></span><span><span class='tag purple'>NEW · DSE 英文</span> <span class='go'>↗</span></span></a>
-</div></section>
-<section><h2>中國四大名著</h2><div class='sub'>Chinese Classics · 四大名著</div><div class='grid'>
-<a class='card' href='./four_x5f_classics_x5f_notes.html'><span><b>four_x5f_classics_x5f_notes.html</b><small>中國四大名著重點</small></span><span><span class='tag red'>NEW · 四大名著</span> <span class='go'>↗</span></span></a>
-</div></section>
-<section><h2>談判</h2><div class='sub'>Negotiations · 交渉</div><div class='grid'>
-<a class='card' href='./Stages-Of-Negotiations.html'><span><b>Stages-Of-Negotiations.html</b><small>談判階段 / Stages Of Negotiations</small></span><span><span class='tag green'>Negotiation</span> <span class='go'>↗</span></span></a>
-</div></section>
-</main>
-<script>function filter(){var q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('a.card').forEach(function(c){c.style.display=c.textContent.toLowerCase().includes(q)?'flex':'none'});document.querySelectorAll('section').forEach(function(s){var any=[].some.call(s.querySelectorAll('a.card'),function(c){return c.style.display!=='none'});s.style.display=any?'':'none'})}</script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+<html lang="zh-Hant-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學習資源 Index</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif;background:#eef4f8;color:#1b2530;padding:16px}
+.wrap{max-width:980px;margin:auto}h1{text-align:center;font-size:28px;margin:10px 0 4px}.sub{text-align:center;color:#5b6b7a;margin-bottom:16px}
+input{width:100%;padding:14px 16px;font-size:17px;border:2px solid #b9d2e3;border-radius:14px;background:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+button{border:2px solid #8fb8d8;background:#fff;color:#145374;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer}
+button.active{background:#1f7a8c;color:#fff;border-color:#1f7a8c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{display:block;background:#fff;border-radius:16px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(0,0,0,.06);word-break:break-word}
+.card:active{transform:scale(.99)}.tag{display:inline-block;background:#e3f2f7;color:#145374;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}
+h2{font-size:19px;margin:10px 0 6px}p{margin:0 0 10px;color:#526273;line-height:1.5}code{font-size:12px;color:#7a8794;word-break:break-all}
+#empty{display:none;text-align:center;padding:30px;color:#667}
+</style></head><body><div class="wrap">
+<h1>學習資源</h1><div class="sub">撳卡片入去 · 上面可以搜尋</div>
+<input id="q" placeholder="搜尋：N4 / JRE / 霍金 / CCNA…" oninput="search()">
+<div class="filters"><button onclick="filterCat('全部',this)" class="active">全部</button><button onclick="filterCat('考試',this)" class="">考試</button><button onclick="filterCat('日文',this)" class="">日文</button><button onclick="filterCat('韓文',this)" class="">韓文</button><button onclick="filterCat('日韓',this)" class="">日韓</button><button onclick="filterCat('數學物理',this)" class="">數學物理</button><button onclick="filterCat('英文',this)" class="">英文</button><button onclick="filterCat('電腦',this)" class="">電腦</button><button onclick="filterCat('其他',this)" class="">其他</button></div>
+<div class="grid" id="grid"><a class="card" data-cat="考試" data-search="考試 JRE + CRE AT 合併版 JRE-CRE-AT-Merged.html AO/EO JRE · CRE AT 35題 · 英文筆記" href="JRE-CRE-AT-Merged.html"><span class="tag">考試</span><h2>JRE + CRE AT 合併版</h2><p>AO/EO JRE · CRE AT 35題 · 英文筆記</p><code>JRE-CRE-AT-Merged.html</code></a>
+<a class="card" data-cat="日文" data-search="日文 N4 合併版 N4-Merged.html 銀座街訪 · 影片例句 · 口語轉書面語" href="N4-Merged.html"><span class="tag">日文</span><h2>N4 合併版</h2><p>銀座街訪 · 影片例句 · 口語轉書面語</p><code>N4-Merged.html</code></a>
+<a class="card" data-cat="日文" data-search="日文 JLPT N3 Checklist JLPT_x5f_N3_x5f_checklist.html N3 打卡清單" href="JLPT_x5f_N3_x5f_checklist.html"><span class="tag">日文</span><h2>JLPT N3 Checklist</h2><p>N3 打卡清單</p><code>JLPT_x5f_N3_x5f_checklist.html</code></a>
+<a class="card" data-cat="日文" data-search="日文 N5-N4 Grammar A4 N5-N4-Grammar-A4.html N5 N4 文法 A4" href="N5-N4-Grammar-A4.html"><span class="tag">日文</span><h2>N5-N4 Grammar A4</h2><p>N5 N4 文法 A4</p><code>N5-N4-Grammar-A4.html</code></a>
+<a class="card" data-cat="日文" data-search="日文 N3-N2-N1 Grammar A4 N3-N2-N1-Grammar-A4.html N3 N2 N1 文法 A4" href="N3-N2-N1-Grammar-A4.html"><span class="tag">日文</span><h2>N3-N2-N1 Grammar A4</h2><p>N3 N2 N1 文法 A4</p><code>N3-N2-N1-Grammar-A4.html</code></a>
+<a class="card" data-cat="日文" data-search="日文 Japanese Study Notes japanese_study_notes.html 日文筆記" href="japanese_study_notes.html"><span class="tag">日文</span><h2>Japanese Study Notes</h2><p>日文筆記</p><code>japanese_study_notes.html</code></a>
+<a class="card" data-cat="韓文" data-search="韓文 Korea Hub Korea-Hub.html 韓文總覽" href="Korea-Hub.html"><span class="tag">韓文</span><h2>Korea Hub</h2><p>韓文總覽</p><code>Korea-Hub.html</code></a>
+<a class="card" data-cat="日韓" data-search="日韓 Japan-Korea Daily Press Japan-Korea-Daily-Press.html 日韓日常" href="Japan-Korea-Daily-Press.html"><span class="tag">日韓</span><h2>Japan-Korea Daily Press</h2><p>日韓日常</p><code>Japan-Korea-Daily-Press.html</code></a>
+<a class="card" data-cat="數學物理" data-search="數學物理 霍金 + 數學 + 微積分合併版 Hawking-Math-Calculus-Merged.html 霍金 · 微積分 · Vector Matrix" href="Hawking-Math-Calculus-Merged.html"><span class="tag">數學物理</span><h2>霍金 + 數學 + 微積分合併版</h2><p>霍金 · 微積分 · Vector Matrix</p><code>Hawking-Math-Calculus-Merged.html</code></a>
+<a class="card" data-cat="數學物理" data-search="數學物理 微積分 d 兩次 calculus_derivative_car.html calculus derivative car" href="calculus_derivative_car.html"><span class="tag">數學物理</span><h2>微積分 d 兩次</h2><p>calculus derivative car</p><code>calculus_derivative_car.html</code></a>
+<a class="card" data-cat="英文" data-search="英文 DSE English Essay Common Words DSE-English-Essay-Common-Words.html DSE 英文作文常用字" href="DSE-English-Essay-Common-Words.html"><span class="tag">英文</span><h2>DSE English Essay Common Words</h2><p>DSE 英文作文常用字</p><code>DSE-English-Essay-Common-Words.html</code></a>
+<a class="card" data-cat="英文" data-search="英文 Stages Of Negotiations Stages-Of-Negotiations.html 談判階段" href="Stages-Of-Negotiations.html"><span class="tag">英文</span><h2>Stages Of Negotiations</h2><p>談判階段</p><code>Stages-Of-Negotiations.html</code></a>
+<a class="card" data-cat="電腦" data-search="電腦 CCNA Notes ccna_x5f_notes.html CCNA 筆記" href="ccna_x5f_notes.html"><span class="tag">電腦</span><h2>CCNA Notes</h2><p>CCNA 筆記</p><code>ccna_x5f_notes.html</code></a>
+<a class="card" data-cat="電腦" data-search="電腦 Mac Guide mac-guide.html Mac 指南" href="mac-guide.html"><span class="tag">電腦</span><h2>Mac Guide</h2><p>Mac 指南</p><code>mac-guide.html</code></a>
+<a class="card" data-cat="其他" data-search="其他 四大名著筆記 four_x5f_classics_x5f_notes.html four classics notes" href="four_x5f_classics_x5f_notes.html"><span class="tag">其他</span><h2>四大名著筆記</h2><p>four classics notes</p><code>four_x5f_classics_x5f_notes.html</code></a>
+<a class="card" data-cat="其他" data-search="其他 Light Themed Mobile Friendly light_x5f_themed_x5f_mobile_x5f_friendly.html 淺色手機版" href="light_x5f_themed_x5f_mobile_x5f_friendly.html"><span class="tag">其他</span><h2>Light Themed Mobile Friendly</h2><p>淺色手機版</p><code>light_x5f_themed_x5f_mobile_x5f_friendly.html</code></a>
+</div><div id="empty">搵唔到，試下打少啲字</div>
+</div>
+<script>
+let cat='全部';
+function apply(){const q=document.getElementById('q').value.trim().toLowerCase();let n=0;
+document.querySelectorAll('.card').forEach(c=>{const ok=(cat==='全部'||c.dataset.cat===cat)&&c.dataset.search.toLowerCase().includes(q);c.style.display=ok?'block':'none';if(ok)n++;});
+document.getElementById('empty').style.display=n?'none':'block';}
+function search(){apply();}
+function filterCat(c,btn){cat=c;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');apply();}
+</script></body></html>
