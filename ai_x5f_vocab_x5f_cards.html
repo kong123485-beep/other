@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 基本生字卡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:#f6f7fb;color:#222;padding:16px}
+h1{font-size:24px;margin:4px 0 4px}.sub{color:#666;font-size:14px;margin-bottom:14px;line-height:1.6}
+input{width:100%;padding:13px 14px;font-size:16px;border:1px solid #d8dce8;border-radius:12px;background:#fff;outline:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{border:1px solid #d8dce8;background:#fff;padding:8px 13px;border-radius:999px;font-size:14px;cursor:pointer}
+button.on{background:#4f6df5;color:#fff;border-color:#4f6df5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{perspective:800px;height:190px;cursor:pointer}
+.inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:14px;overflow:auto;word-break:break-word}
+.front{background:#fff;border:1px solid #e2e5f0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.back{background:#eef2ff;border:1px solid #cbd6ff;transform:rotateY(180deg);font-size:14px;line-height:1.65}
+.word{font-size:21px;font-weight:800;line-height:1.25}.full{color:#667;font-size:13px;margin-top:7px;line-height:1.5}
+.cat{font-size:12px;color:#4f6df5;background:#eef2ff;padding:3px 8px;border-radius:999px;margin-bottom:10px}
+.hint{color:#999;font-size:12px;margin-top:12px}.count{color:#777;font-size:13px;margin:8px 2px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.card{height:200px}.word{font-size:18px}}
+</style></head><body>
+<h1>🤖 AI 基本生字卡</h1>
+<div class="sub">撳卡反轉睇白話解釋。<br>記住一句：LLM 就係一個估下一個 Token 係乜嘅機器。</div>
+<input id="q" placeholder="Search：token / 幻覺 / agent ...">
+<div class="filters" id="filters"></div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+<script>
+const DATA=[
+["核心","AI","Artificial Intelligence","人工智能，總稱。"],
+["核心","ML","Machine Learning","機器學習。唔係人手寫 IF...THEN，係畀例子佢自己學規律。"],
+["核心","DL","Deep Learning","深度學習，ML 嘅一種，用好多層神經網絡。"],
+["核心","LLM","Large Language Model","大型語言模型。ChatGPT、Claude 背後嗰個腦。"],
+["核心","Model","模型","訓練好嘅檔案／個腦。例如 GPT、Claude Sonnet。"],
+["核心","Neural Network","神經網絡","模仿人腦，一層一層傳數字嘅數學結構。"],
+["核心","Parameter","參數 / Weight 權重","個腦入面幾十億個數字，訓練就係調校佢哋。7B = 70億。"],
+["核心","Token","","AI 睇字嘅單位。unbelievable 可能拆做 un+believ+able。收費同記憶都計 token。"],
+["核心","Tokenizer","","負責將文字切做 token 嘅工具。"],
+["訓練","Training","訓練","畀佢睇海量書，估下一個字，估錯就罰，慢慢調 Parameter。"],
+["訓練","Pre-training","預訓練","第一階段，乜都學，學識講人話。最貴最耐。"],
+["訓練","Fine-tuning","微調","再用專門資料教佢，例如專寫程式。好似讀完大學讀專科。"],
+["訓練","RLHF","人類回饋強化學習","人手畀分：呢個答案好，嗰個唔好，教佢乖啲。"],
+["訓練","Dataset","數據集","訓練用嘅教材。"],
+["訓練","Inference","推理","訓練完你問佢，佢答你嗰一下。Training 係讀書，Inference 係考試。"],
+["訓練","GPU","","顯示卡晶片。同時計幾十億個數字，CPU 太慢要用佢。"],
+["傾偈","Prompt","提示詞","你打畀佢嗰句嘢。點問得好啲叫 Prompt Engineering。"],
+["傾偈","System Prompt","","一開始設定佢身份：你係一個日文老師。"],
+["傾偈","Context Window","上下文窗口","佢一次記得幾多 token。128K 大約一本書，超出唔記得開頭。"],
+["傾偈","Temperature","溫度","創意度。0 好保守，1 好天馬行空。寫程式 set 低，寫詩 set 高。"],
+["傾偈","Hallucination","幻覺","一本正經亂作。因為佢係估字，唔係查字典。"],
+["傾偈","Multimodal","多模態","唔止識文字，仲識睇圖、聽聲、睇片。"],
+["應用","Generative AI","GenAI 生成式 AI","識生新嘢：生文、生圖、生片。"],
+["應用","Diffusion Model","擴散模型","生圖方法。由雪花噪點慢慢清到變一張相。"],
+["應用","Embedding","向量嵌入","將文字變數字座標。意思相近，座標就近：貓同狗近，貓同飛機遠。"],
+["應用","Vector Database","向量資料庫","儲存 Embedding，用意思搜尋，唔係用關鍵字。"],
+["應用","RAG","Retrieval-Augmented Generation","先搵資料再答。好似開卷考試，減少幻覺。"],
+["應用","Agent","智能代理","唔止答你，仲識自己做嘢：上網、開檔案、寫 code。"],
+["應用","Tool Use","Function Calling","Agent 用工具，例如用計數機 function，唔係自己估。"],
+["應用","API","","你寫程式 call LLM 嘅接口，好似 JS fetch 去問 OpenAI。"],
+["應用","Open Weight","開源模型","Model 檔案公開，download 自己行，唔使上網。例：Llama、Qwen。"],
+["應用","AGI","Artificial General Intelligence","通用人工智能，乜都識勁過人嗰種，仲未出現。"]
+];
+let cat="全部";
+const cats=["全部",...new Set(DATA.map(x=>x[0]))];
+const filters=document.getElementById('filters'),grid=document.getElementById('grid'),q=document.getElementById('q');
+cats.forEach(c=>{let b=document.createElement('button');b.textContent=c;if(c==cat)b.className='on';
+b.onclick=()=>{cat=c;document.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent==c));render()};filters.appendChild(b)});
+function render(){
+ const s=q.value.trim().toLowerCase();
+ const list=DATA.filter(x=>(cat=="全部"||x[0]==cat)&&(!s||x.join(' ').toLowerCase().includes(s)));
+ document.getElementById('count').textContent=list.length+" 張卡";
+ grid.innerHTML=list.map(x=>`<div class="card" onclick="this.classList.toggle('flip')"><div class="inner">
+ <div class="face front"><div class="cat">${x[0]}</div><div class="word">${x[1]}</div><div class="full">${x[2]}</div><div class="hint">撳一下睇解釋</div></div>
+ <div class="face back"><b>${x[1]}</b><br>${x[3]}</div></div></div>`).join('');
+}
+q.oninput=render;render();
+</script></body></html>

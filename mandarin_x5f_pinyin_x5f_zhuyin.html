@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>國語拼音 + 注音 + 韓文子音</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:#fff8ec;color:#333;line-height:1.6;padding:14px}
+h1{font-size:26px;margin:6px 0}h2{font-size:21px;margin:26px 0 8px;color:#b35c00}h3{margin:16px 0 6px}
+.note{background:#fff;border:2px solid #ffd9a0;border-radius:14px;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.card{background:#fff;border:1px solid #f0d9b5;border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer}
+.card:active{background:#ffe9c7}.big{font-size:28px;font-weight:700}.py{color:#c0392b;font-weight:700;font-size:18px}.ex{font-size:14px;color:#666}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+td,th{border:1px solid #f0d9b5;padding:8px;text-align:center;word-break:break-word}
+th{background:#ffe9c7}
+button{background:#ff9f2e;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:16px}
+.small{font-size:14px;color:#666}.src{font-size:13px;color:#8a5a00;background:#fff3d6;border-radius:6px;margin-top:4px;padding:2px}
+</style></head><body>
+<h1>國語拼音 + 注音 + 韓文子音</h1>
+<div class="note"><b>記住一句：</b>聲母 + 韻母 + 聲調 = 一個音<br>
+例：媽 <b>mā</b> = ㄇ + ㄚ + 一聲 = <b>ㄇㄚ</b><br>
+<span class="small">撳任何一格，會讀出嚟 🔊</span></div>
+
+<h2>1. 聲調符號</h2>
+<table><tr><th>聲調</th><th>拼音</th><th>注音</th><th>例</th></tr>
+<tr onclick="speak('媽')"><td>一聲 ˉ 高平</td><td>mā</td><td>ㄇㄚ</td><td>媽</td></tr>
+<tr onclick="speak('麻')"><td>二聲 ˊ 上升</td><td>má</td><td>ㄇㄚˊ</td><td>麻</td></tr>
+<tr onclick="speak('馬')"><td>三聲 ˇ 低再高</td><td>mǎ</td><td>ㄇㄚˇ</td><td>馬</td></tr>
+<tr onclick="speak('罵')"><td>四聲 ˋ 下降</td><td>mà</td><td>ㄇㄚˋ</td><td>罵</td></tr>
+<tr onclick="speak('嗎')"><td>輕聲 ˙ 輕短</td><td>ma</td><td>˙ㄇㄚ</td><td>嗎</td></tr></table>
+<p class="note"><b>聲調加邊度？</b><br>有 a 先加 a，冇 a 搵 o / e，i u 一齊邊個後加邊個<br>
+h<b>ǎ</b>o 好　xi<b>è</b> 謝　li<b>ú</b> 流　shu<b>ǐ</b> 水</p>
+
+<h2>點解符號咁怪？</h2>
+<div class="note">注音唔係亂畫，係由<b>古漢字拆一忽</b>出嚟。<br>
+例：<b>包</b>讀 bāo，拎上面做 <b>ㄅ=b</b>；<b>刀</b>讀 dāo，簡化做 <b>ㄉ=d</b>。<br>
+有啲用古音，同今日讀音唔同，所以望落怪。記來源字就易記好多。</div>
+<h2>2. 聲母 ㄅㄆㄇㄈ</h2><div class="grid" id="initials"></div>
+
+<h2>3. 韻母</h2><div class="grid" id="finals"></div>
+
+<h2>4. 最易錯 3 組</h2>
+<table><tr><th>組</th><th>拼音</th><th>注音</th><th>嘴形</th></tr>
+<tr><td>扁嘴</td><td>j q x</td><td>ㄐ ㄑ ㄒ</td><td>舌尖向下<br>雞 七 西</td></tr>
+<tr><td>捲舌</td><td>zh ch sh r</td><td>ㄓ ㄔ ㄕ ㄖ</td><td>舌尖向上捲<br>知 吃 詩 日</td></tr>
+<tr><td>平舌</td><td>z c s</td><td>ㄗ ㄘ ㄙ</td><td>唔捲舌<br>資 雌 思</td></tr></table>
+
+<h2>5. 拼讀例子</h2>
+<table><tr><th>字</th><th>拼音</th><th>注音</th></tr>
+<tr onclick="speak('你好')"><td>你好</td><td>nǐ hǎo</td><td>ㄋㄧˇ ㄏㄠˇ</td></tr>
+<tr onclick="speak('謝謝')"><td>謝謝</td><td>xièxie</td><td>ㄒㄧㄝˋ ˙ㄒㄧㄝ</td></tr>
+<tr onclick="speak('中文')"><td>中文</td><td>Zhōngwén</td><td>ㄓㄨㄥ ㄨㄣˊ</td></tr>
+<tr onclick="speak('女')"><td>女</td><td>nǚ</td><td>ㄋㄩˇ</td></tr>
+<tr onclick="speak('西安')"><td>西安</td><td>Xī'ān</td><td>ㄒㄧ ㄢ</td></tr></table>
+
+<h2>6. 拼音規則</h2>
+<div class="note">
+• <b>i 開頭改 y</b>：i→yi，ia→ya，ian→yan<br>
+• <b>u 開頭改 w</b>：u→wu，ua→wa，uan→wan<br>
+• <b>ü 跟 j q x y 除兩點</b>：ju 居，qu 去，xu 許，yu 魚<br>
+• <b>縮寫</b>：iou→iu 牛 niu，uei→ui 水 shui，uen→un 春 chun<br>
+• <b>' 隔音</b>：西安 Xī'ān<br>
+• <b>ü 打字</b>：打唔到就打 v，女 = nv
+</div>
+<p class="small">注音一聲冇符號，輕聲 ˙ 寫喺前面。拼音輕聲就係冇聲調符號。</p>
+
+
+<h2>7. 注音來源點拆</h2>
+<div class="note" style="font-size:20px;text-align:center;line-height:2">
+包 → <b>ㄅ</b> = b　　刀 → <b>ㄉ</b> = d<br>
+乃 → <b>ㄋ</b> = n　　力 → <b>ㄌ</b> = l<br>
+之 → <b>ㄓ</b> = zh　日 → <b>ㄖ</b> = r<br>
+丫 → <b>ㄚ</b> = a　　一 → <b>ㄧ</b> = i<br>
+五 → <b>ㄨ</b> = u　　去凵 → <b>ㄩ</b> = ü
+</div>
+
+<h2>8. 韓文子音：個名 vs 個音</h2>
+<div class="note"><b>唔好撈亂：</b><br>
+ㄱ 個名叫 <b>기역 giyeok</b>，唔係 ga<br>
+가 ga 係 <b>ㄱ + ㅏ</b> 拼出嚟練讀<br>
+ㅋ 個名叫 <b>키읔 kieuk</b>，코 ko 係 <b>ㅋ + ㅗ</b>，解鼻哥</div>
+<div class="grid" id="korean"></div>
+
+<h2>9. 點解叫 기역 니은？</h2>
+<div class="note">
+冇特別意思，<b>純粹借音</b>。<br><br>
+<b>第一音節</b>：示範做開頭點讀<br>
+<b>第二音節</b>：示範做尾音 받침 點讀<br><br>
+<b>기</b>역：기 開頭 ㄱ，역 尾音 ㄱ<br>
+<b>니</b>은：니 開頭 ㄴ，은 尾音 ㄴ<br>
+<b>미</b>음：미 開頭 ㅁ，음 尾音 ㅁ<br>
+<b>비</b>읍：비 開頭 ㅂ，읍 尾音 ㅂ<br>
+<b>이</b>응：이 開頭 ㅇ唔讀，응 尾音 ng<br><br>
+怪嗰幾個：<b>디귿、시옷、지읒、치읓</b><br>
+因為 ㄷㅅㅈㅊ 做尾音全部讀 t 收音，所以第二音節尾音係 t。<br><br>
+1527年《訓蒙字會》用漢字借音定名：<br>
+ㄱ 其役 기역　ㄴ 尼隱 니은　ㄹ 梨乙 리을<br>
+ㅁ 眉音 미음　ㅂ 非邑 비읍　ㅅ 時衣 시옷　ㅇ 異凝 이응<br>
+啲漢字意思唔關事，純粹表音。
+</div>
+
+<h2>10. 韓文拼讀表 가나다</h2>
+<table><tr><th>+ㅏ a</th><th>+ㅗ o</th><th>+ㅜ u</th></tr>
+<tr><td onclick="speakKo('가')">가 ga</td><td onclick="speakKo('고')">고 go</td><td onclick="speakKo('구')">구 gu</td></tr>
+<tr><td onclick="speakKo('나')">나 na</td><td onclick="speakKo('노')">노 no</td><td onclick="speakKo('누')">누 nu</td></tr>
+<tr><td onclick="speakKo('다')">다 da</td><td onclick="speakKo('도')">도 do</td><td onclick="speakKo('두')">두 du</td></tr>
+<tr><td onclick="speakKo('카')">카 ka</td><td onclick="speakKo('코')">코 ko 鼻</td><td onclick="speakKo('쿠')">쿠 ku</td></tr>
+<tr><td onclick="speakKo('타')">타 ta</td><td onclick="speakKo('토')">토 to</td><td onclick="speakKo('투')">투 tu</td></tr>
+<tr><td onclick="speakKo('파')">파 pa</td><td onclick="speakKo('포')">포 po</td><td onclick="speakKo('푸')">푸 pu</td></tr>
+<tr><td onclick="speakKo('차')">차 cha</td><td onclick="speakKo('초')">초 cho</td><td onclick="speakKo('추')">추 chu</td></tr></table>
+
+<h2>11. 送氣 vs 唔送氣</h2>
+<table><tr><th>唔送氣 細力</th><th>送氣 大力噴氣</th></tr>
+<tr><td onclick="speakKo('가')">ㄱ 가 ga</td><td onclick="speakKo('카')">ㅋ 카 ka</td></tr>
+<tr><td onclick="speakKo('다')">ㄷ 다 da</td><td onclick="speakKo('타')">ㅌ 타 ta</td></tr>
+<tr><td onclick="speakKo('바')">ㅂ 바 ba</td><td onclick="speakKo('파')">ㅍ 파 pa</td></tr>
+<tr><td onclick="speakKo('자')">ㅈ 자 ja</td><td onclick="speakKo('차')">ㅊ 차 cha</td></tr></table>
+<p class="note">拎張紙放嘴前面：送氣嗰組，紙會郁。唔送氣嗰組，紙唔點郁。</p>
+<script>
+const initials=[["ㄅ","b","波","包"],["ㄆ","p","坡","攵"],["ㄇ","m","摸","冂"],["ㄈ","f","佛","匕"],["ㄉ","d","得","刀"],["ㄊ","t","特","突"],["ㄋ","n","訥","乃"],["ㄌ","l","勒","力"],["ㄍ","g","哥","巜"],["ㄎ","k","科","丂 考"],["ㄏ","h","喝","厂 呵"],["ㄐ","j","雞","丩 糾"],["ㄑ","q","七","𡿨"],["ㄒ","x","西","𠂉 下"],["ㄓ","zh","知","之"],["ㄔ","ch","吃","彳"],["ㄕ","sh","詩","尸"],["ㄖ","r","日","日"],["ㄗ","z","資","丳 節"],["ㄘ","c","雌","七"],["ㄙ","s","思","厶 私"]];
+const finals=[["ㄚ","a","啊","丫"],["ㄛ","o","喔","呵"],["ㄜ","e","鵝","也"],["ㄝ","ê","欸","也"],["ㄞ","ai","愛","亥"],["ㄟ","ei","欸","𠀀 非"],["ㄠ","ao","奧","幺"],["ㄡ","ou","歐","又"],["ㄢ","an","安","𠂉 厂"],["ㄣ","en","恩","𠂉 人"],["ㄤ","ang","昂","尢 汪"],["ㄥ","eng","亨","𠂉 厶"],["ㄦ","er","兒","兒"],["ㄧ","i","衣","一"],["ㄨ","u","烏","五"],["ㄩ","ü","魚","凵 去"]];
+function render(id,data){document.getElementById(id).innerHTML=data.map(x=>`<div class="card" onclick="speak('${x[2]}')"><div class="big">${x[0]}</div><div class="py">${x[1]}</div><div class="ex">${x[2]}</div><div class="src">來源：${x[3]}</div></div>`).join("")}
+render("initials",initials);render("finals",finals);
+const koreanData=[["ㄱ","기역","giyeok","g"],["ㄴ","니은","nieun","n"],["ㄷ","디귿","digeut","d"],["ㄹ","리을","rieul","r/l"],["ㅁ","미음","mieum","m"],["ㅂ","비읍","bieup","b"],["ㅅ","시옷","siot","s"],["ㅇ","이응","ieung","ng/唔讀"],["ㅈ","지읒","jieut","j"],["ㅊ","치읓","chieut","ch"],["ㅋ","키읔","kieuk","k送氣"],["ㅌ","티읕","tieut","t送氣"],["ㅍ","피읖","pieup","p送氣"],["ㅎ","히읗","hieut","h"]];
+document.getElementById("korean").innerHTML=koreanData.map(x=>`<div class="card" onclick="speakKo('${x[1]}')"><div class="big">${x[0]}</div><div class="py">${x[1]}</div><div class="ex">${x[2]}</div><div class="src">音：${x[3]}</div></div>`).join("");
+function speakKo(t){let u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.75;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang="zh-TW";u.rate=.75;speechSynthesis.cancel();speechSynthesis.speak(u)}
+</script></body></html>
